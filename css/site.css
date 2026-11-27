@@ -69,7 +69,7 @@ html.js [data-strike]:not(.is-lit) { opacity: 0; transform: translateY(1.2em); }
 .lead { color: var(--grey); max-width: 38rem; }
 .btn { display: inline-block; padding: .7rem 1.4rem; color: var(--bg-0); background: var(--accent); font-weight: 700; font-style: italic; text-decoration: none; border: 2px solid var(--accent); }
 .btn:hover, .btn:focus-visible { background: var(--light); border-color: var(--light); color: var(--bg-0); }
-.block { padding: clamp(3rem, 9vh, 6rem) 0; max-width: 72rem; }
+.block { padding: clamp(3rem, 9vh, 6rem) 0; }
 .block h2 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 0 0 1rem; }
 .block h3 { font-size: 1.15rem; margin: 0 0 .35rem; }
 .close { text-align: left; }
@@ -224,14 +224,13 @@ html:lang(pl) .lang a[data-lang="pl"], html:lang(en) .lang a[data-lang="en"], ht
 .flag { position: relative; }
 
 /* ---- Systems: five flagships as typographic rows, the rest folded away ---- */
-.flagi { max-width: 72rem; }
 .flag { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem clamp(2rem, 6vw, 5rem); padding: clamp(3rem, 8vh, 5rem) 0; }
 .flag h2 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); margin: 0; }
 .flag .meta { margin: .9rem 0 0; font: .85rem var(--mono); color: var(--light); }
-.flag-lead { margin: 0 0 1.25rem; font-size: 1.2rem; max-width: 36rem; text-wrap: pretty; }
+.flag-lead { margin: 0 0 1.25rem; font-size: 1.3rem; max-width: 46rem; text-wrap: pretty; }
 .flag-shot { border-radius: .9rem; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 1.5rem; border: 1px solid rgba(157, 170, 185, .35); }
 .flag-shot[hidden] { display: none; }
-.fakty { list-style: none; margin: 0; padding: 0; max-width: 36rem; }
+.fakty { list-style: none; margin: 0; padding: 0; }
 .fakty li { padding: .7rem 0; border-top: 1px solid rgba(157, 170, 185, .2); color: var(--grey); }
 .reszta { padding-top: clamp(2rem, 6vh, 3.5rem); }
 .reszta summary { cursor: pointer; font-style: italic; font-weight: 700; font-size: 1.3rem; list-style: none; width: fit-content; }
@@ -305,11 +304,11 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
 
 /* ---- Composition: split sections, mirrored flagships, centred finale, skyline in the hero ---- */
 .block:has(> h2):not(#frakcje, #galeria, .close, .reszta) {
-  display: grid; grid-template-columns: minmax(11rem, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; max-width: 80rem;
+  display: grid; grid-template-columns: minmax(11rem, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start;
 }
 .block:has(> h2):not(#frakcje, #galeria, .close, .reszta) > h2 { grid-column: 1; grid-row: 1 / span 24; position: sticky; top: 2rem; margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); }
 .block:has(> h2):not(#frakcje, #galeria, .close, .reszta) > :not(h2) { grid-column: 2; }
-.block > p, .block > ol > li, .block > ul > li { max-width: 65ch; }
+.block > p { max-width: 65ch; }
 .block > p + p { margin-top: 1.1em; }
 .block p { line-height: 1.65; }
 .systemy-lead, .top5, .tabela { max-width: none; }
@@ -325,7 +324,7 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
 @media (max-width: 48rem) { .flag:nth-child(even) { grid-template-columns: 1fr; } .flag:nth-child(even) .flag-head { order: 0; text-align: left; } .flag:nth-child(even) .flag-head .ico { margin-left: 0; } }
 
 /* Gallery centred, finale as a lit panel */
-#galeria { text-align: center; max-width: 80rem; }
+#galeria { text-align: center; }
 #galeria .galeria { text-align: left; }
 .close { text-align: center; max-width: 52rem; margin: clamp(2rem, 6vh, 4rem) auto 0; padding: clamp(3rem, 10vh, 6rem) clamp(1.5rem, 5vw, 4rem);
   border-radius: 1.4rem; border: 1px solid rgba(255, 176, 56, .3);
@@ -334,15 +333,58 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .close::before { display: none !important; }
 .block + .close { margin-top: clamp(4rem, 10vh, 7rem); }
 
-/* Hero: city skyline, windows lit in the third colour, fading in from the left */
-.hero { position: relative; min-height: 80vh; }
-.hero::after { content: ""; position: absolute; right: 0; bottom: 0; width: min(64%, 60rem); height: 72%; z-index: -1; pointer-events: none;
-  background: url("../img/skyline.svg") right bottom / contain no-repeat;
-  -webkit-mask: linear-gradient(90deg, transparent, rgb(0, 0, 0) 40%); mask: linear-gradient(90deg, transparent, rgb(0, 0, 0) 40%); }
-@media (max-width: 40rem) { .hero::after { width: 100%; height: 38%; right: 0; opacity: .6; } }
 
 /* ---- Language wave: new markup clipped to the ring, old markup masked out inside it ---- */
 .page { position: relative; }
 .page.waving { -webkit-mask-image: radial-gradient(circle at var(--wx) var(--wy), transparent var(--wr), rgb(0, 0, 0) calc(var(--wr) + 2px)); mask-image: radial-gradient(circle at var(--wx) var(--wy), transparent var(--wr), rgb(0, 0, 0) calc(var(--wr) + 2px)); }
 .lang-layer { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; clip-path: circle(var(--wr) at var(--wx) var(--wy)); }
 .lang-layer * { animation: none !important; }
+
+/* ---- Hero: a mock of the real in-game things (phone, police alert, inventory); amber is the wow colour ---- */
+:root {
+  --i-pin: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021s-6-5.3-6-10a6%206%200%200%201%2012%200c0%204.7-6%2010-6%2010zM12%208.5a2.5%202.5%200%201%201%200%205%202.5%202.5%200%200%201%200-5z%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --i-chat: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%204c4.4%200%208%203%208%207s-3.6%207-8%207c-1%200-2-.2-3-.5L4%2020l1.4-3.7C4.5%2015.2%204%2013.7%204%2012c0-4.4%203.6-8%208-8z%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --i-msg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M4%205h16v11H8l-4%204zM8%209h8M8%2012h5%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+  --i-mail: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M4%206h16v12H4zM4%207l8%206%208-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E");
+}
+.ico-pin { --i: var(--i-pin); }
+.ico-chat { --i: var(--i-chat); }
+.ico-msg { --i: var(--i-msg); }
+.ico-mail { --i: var(--i-mail); }
+.hero { position: relative; min-height: 82vh; }
+.hero::before { content: ""; position: absolute; right: -2vw; top: 4%; width: 55%; height: 92%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 176, 56, .2), rgba(255, 120, 60, .05) 60%, transparent); }
+.hero-art { position: absolute; right: clamp(0rem, 4vw, 5rem); top: 50%; translate: 0 -48%; width: min(34rem, 48%); aspect-ratio: 1 / 1.02; pointer-events: none; }
+.mock-phone { position: absolute; right: 0; top: 0; width: 56%; aspect-ratio: 9 / 18; padding: .9rem .8rem; border-radius: 2.2rem; rotate: 4deg;
+  background: linear-gradient(180deg, rgb(20, 40, 68), rgb(8, 14, 26)); border: 5px solid rgb(26, 44, 70);
+  box-shadow: 0 2rem 3rem -1rem rgba(0, 0, 0, .65), 0 0 0 1px rgba(167, 234, 255, .15); display: flex; flex-direction: column; gap: .8rem; }
+.mp-bar { display: flex; justify-content: space-between; font: .7rem var(--mono); color: var(--grey); }
+.mp-sig { width: .9rem; height: .5rem; background: linear-gradient(90deg, var(--grey) 0 25%, transparent 25% 33%, var(--grey) 33% 58%, transparent 58% 66%, var(--grey) 66%); }
+.mp-notif { display: grid; gap: .1rem; padding: .6rem .7rem; border-radius: .8rem; background: rgba(255, 176, 56, .14); border: 1px solid rgba(255, 176, 56, .4); font-size: .72rem; line-height: 1.25; }
+.mp-notif b { color: var(--spark); font-style: italic; }
+.mp-notif span { color: var(--white); }
+.mp-apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem .4rem; margin-top: auto; padding-bottom: .4rem; }
+.mp-apps span { display: grid; justify-items: center; gap: .25rem; font-size: .55rem; color: var(--grey); text-align: center; }
+.mp-apps .ico { box-sizing: content-box; width: 1.1rem; height: 1.1rem; padding: .6rem; border-radius: .8rem; background-color: rgb(24, 52, 84); color: var(--light); }
+.mp-apps span:nth-child(3) .ico { color: var(--spark); }
+.mock-alert { position: absolute; left: 0; top: 16%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .2rem .8rem; padding: .8rem 1rem; border-radius: .9rem; rotate: -3deg;
+  background: rgba(8, 14, 26, .92); border: 1px solid rgba(255, 176, 56, .5); box-shadow: 0 1.2rem 2rem -.8rem rgba(0, 0, 0, .7); }
+.mock-alert em { font: italic 700 1.5rem var(--mono); color: var(--spark); }
+.mock-alert b { font-size: .85rem; font-weight: 400; color: var(--white); }
+.mock-alert kbd { font: .75rem var(--mono); padding: .15rem .5rem; border-radius: .35rem; border: 1px solid var(--grey); color: var(--grey); }
+.mock-inv { position: absolute; left: 6%; bottom: 4%; display: grid; grid-template-columns: repeat(3, 3.2rem); gap: .4rem; padding: .6rem; border-radius: 1rem; rotate: 2deg;
+  background: rgba(8, 14, 26, .92); border: 1px solid rgba(157, 170, 185, .35); box-shadow: 0 1.2rem 2rem -.8rem rgba(0, 0, 0, .7); }
+.mock-inv span { position: relative; display: grid; place-items: center; height: 3.2rem; border-radius: .6rem; background: rgb(14, 30, 52); border: 1px solid rgba(157, 170, 185, .2); }
+.mock-inv .ico { width: 1.4rem; height: 1.4rem; color: var(--light); }
+.mock-inv u { position: absolute; right: .3rem; bottom: .1rem; font: .6rem var(--mono); color: var(--grey); text-decoration: none; }
+@media (max-width: 56rem) { .hero-art, .hero::before { display: none; } .hero { min-height: 0; } }
+
+/* Primary calls to action carry the third colour; every other button stays ice blue */
+.btn-spark { color: rgb(8, 14, 26); background: var(--spark); border-color: var(--spark); }
+.btn-spark:hover, .btn-spark:focus-visible { color: rgb(8, 14, 26); background: rgb(255, 205, 120); border-color: rgb(255, 205, 120); }
+.steps li::before { color: var(--spark); }
+/* Phone: a big clock fills the space between the notification and the apps */
+.mock-phone { aspect-ratio: 9 / 16.5; }
+.mock-phone::before { content: "21:37"; order: 1; margin: 1.2rem 0 .2rem; text-align: center; font: 700 2.6rem var(--mono); color: var(--white); letter-spacing: -.04em; }
+.mp-notif { order: 2; }
+.mp-apps { order: 3; }

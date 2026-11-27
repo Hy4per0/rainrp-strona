@@ -1,6 +1,6 @@
 // Lights each [data-strike] element on first intersection, after a lightning strike on its rect.
 export function initReveal(storm) {
-  const els = [...document.querySelectorAll('[data-strike]')];
+  const els = [...document.querySelectorAll('[data-strike]')].filter((el) => !el.classList.contains('is-lit')); // already-lit ones (in-page navigation) must not strike again
   const lightAll = () => els.forEach((el) => el.classList.add('is-lit'));
   try {
     if (!('IntersectionObserver' in window)) return lightAll();

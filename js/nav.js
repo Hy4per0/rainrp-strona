@@ -1,17 +1,25 @@
 // In-page navigation: internal links fetch the next page and swap header/main/footer, so the storm canvas, the sound state
-// and scroll handling never restart. A language change plays a shockwave that swaps the words as it passes. Falls back to a normal load on any failure.
+// and scroll handling never restart. Pages are prefetched on hover/focus, so a click is instant. A language change plays a shockwave
+// that swaps the words as it passes; other pages drop their elements in from above. Falls back to a normal load on any failure.
 import { initReveal } from './reveal.js';
 import { initThunder } from './thunder.js';
 import { initFrakcje } from './frakcje.js';
 import { wave } from './lang.js';
 
 const PARTS = ['.site-header', 'main', '.site-footer'];
+const DROP = 'h1, h2, p, li, .f, .flag, .shot, dt, dd, tr, summary, .hero-art';
+const EASE = 'cubic-bezier(.16, 1, .3, 1)';
 
 export function initNav(storm) {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lightAll = () => document.querySelectorAll('[data-strike]').forEach((el) => el.classList.add('is-lit'));
-  const mount = ({ keepLit = false } = {}) => { initFrakcje(document.querySelector('.frakcje')); if (keepLit) lightAll(); else initReveal(storm); };
+  const lightVisible = () => document.querySelectorAll('[data-strike]').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-lit'); });
+  const mount = ({ keepLit = false, visibleLit = false } = {}) => {
+    initFrakcje(document.querySelector('.frakcje'));
+    if (keepLit) lightAll();
+    else { if (visibleLit) lightVisible(); initReveal(storm); }
+  };
   initThunder(document.querySelector('.sound'));
   mount();
   if (location.protocol === 'file:') return; // fetch() cannot read file:// pages; plain links keep working
@@ -22,8 +30,26 @@ export function initNav(storm) {
   document.querySelector('.site-header').before(page);
   PARTS.forEach((sel) => page.append(document.querySelector(sel)));
 
-  let token = 0;
   let here = location.pathname + location.search;
+  let busy = false;
+  const cache = new Map(); // href -> Promise<Document>; filled on hover/focus and for the other languages at start
+
+  function load(href) {
+    const url = new URL(href, location.href).href.split('#')[0];
+    if (!cache.has(url)) {
+      const p = fetch(url).then((r) => {
+        if (!r.ok || !(r.headers.get('content-type') || '').includes('html')) throw new Error(r.status);
+        return r.text();
+      }).then((t) => {
+        const doc = new DOMParser().parseFromString(t, 'text/html');
+        if (!doc.querySelector('main')) throw new Error('no main');
+        return doc;
+      });
+      p.catch(() => cache.delete(url)); // a failed prefetch must not poison later clicks
+      cache.set(url, p);
+    }
+    return cache.get(url);
+  }
 
   function swap(doc) {
     document.title = doc.title;
@@ -39,63 +65,82 @@ export function initNav(storm) {
     fresh.replaceWith(sound);
   }
 
-  // Same page in the other language: the new markup is laid over the old one, clipped to the ring; the old one is masked out inside it.
-  async function langWave(doc, origin) {
-    const layer = document.createElement('div');
-    layer.className = 'lang-layer';
-    layer.setAttribute('aria-hidden', 'true');
-    layer.inert = true;
-    PARTS.forEach((sel) => layer.append(document.importNode(doc.querySelector(sel), true)));
-    layer.querySelectorAll('[data-strike]').forEach((el) => el.classList.add('is-lit'));
-    page.after(layer);
+  // Each visible element falls in from slightly above, top to bottom.
+  function dropIn() {
+    if (reduced) return;
+    const els = [...document.querySelectorAll('main')].flatMap((m) => [...m.querySelectorAll(DROP)])
+      .filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && !el.parentElement.closest(DROP); });
+    els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(-1.8rem)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: Math.min(i * 45, 650), easing: EASE, fill: 'backwards' }));
+  }
+
+  // Same page in the other language: the ring starts at the click; the new markup is laid over the old one, clipped to the ring,
+  // while the old one is masked out inside it. If the page is not cached yet the ring simply runs ahead and the layer joins it.
+  async function langWave(href, push, origin) {
+    busy = true;
+    let layer = null;
     root.style.setProperty('--wx', origin.x + 'px');
     root.style.setProperty('--wy', origin.y + scrollY + 'px'); // document coordinates: the wrapper starts at the top of the document
-    page.classList.add('waving');
+    root.style.setProperty('--wr', '0px');
+    const ready = load(href).then((doc) => {
+      if (push) history.pushState({}, '', href); // before building the layer: relative links and images resolve against the new URL
+      here = location.pathname + location.search;
+      layer = document.createElement('div');
+      layer.className = 'lang-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.inert = true;
+      PARTS.forEach((sel) => layer.append(document.importNode(doc.querySelector(sel), true)));
+      layer.querySelectorAll('[data-strike]').forEach((el) => el.classList.add('is-lit'));
+      page.after(layer);
+      page.classList.add('waving');
+      return doc;
+    });
+    ready.catch(() => { location.href = href; });
     await wave(origin, (r) => root.style.setProperty('--wr', r + 'px'));
+    let doc;
+    try { doc = await ready; } catch { return; }
     swap(doc);
     page.classList.remove('waving');
     layer.remove();
     mount({ keepLit: true });
+    busy = false;
   }
 
-  async function go(href, { push = true, origin = null } = {}) {
-    const mine = ++token;
-    const loading = fetch(href).then((r) => {
-      if (!r.ok || !(r.headers.get('content-type') || '').includes('html')) throw new Error(r.status);
-      return r.text();
-    }).then((t) => new DOMParser().parseFromString(t, 'text/html'));
+  async function go(href, { push = true } = {}) {
+    const loading = load(href);
     loading.catch(() => {}); // handled below; avoids an unhandled rejection while the exit animation runs
-    const main = () => document.querySelector('main');
-    if (!origin && !reduced) await main().animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'forwards' }).finished;
+    if (!reduced) await document.querySelector('main').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: EASE, fill: 'forwards' }).finished;
     let doc;
-    try { doc = await loading; if (!doc.querySelector('main')) throw new Error('no main'); } catch { location.href = href; return; }
-    if (mine !== token) return;
+    try { doc = await loading; } catch { location.href = href; return; }
     if (push) history.pushState({}, '', href); // before the swap: relative links and images in the new markup resolve against the new URL
     here = location.pathname + location.search;
-    if (origin && !reduced) return langWave(doc, origin);
     swap(doc);
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target) target.scrollIntoView(); else if (!origin) scrollTo(0, 0); // a language change keeps the scroll position
-    main().tabIndex = -1;
-    main().focus({ preventScroll: true });
-    mount({ keepLit: !!origin });
-    if (!origin && !reduced) main().animate([{ opacity: 0, transform: 'translateY(.6rem)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    if (target) target.scrollIntoView(); else scrollTo(0, 0);
+    const main = document.querySelector('main');
+    main.tabIndex = -1;
+    main.focus({ preventScroll: true });
+    mount({ visibleLit: true });
+    dropIn();
   }
+
+  const internal = (a) => a && a.hasAttribute('href') && (!a.target || a.target === '_self') && !a.hasAttribute('download') && a.origin === location.origin && /(\.html?|\/)$/.test(a.pathname);
 
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if ((a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin) return;
-    if (!/(\.html?|\/)$/.test(a.pathname)) return;
+    if (!internal(a) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (a.pathname + a.search === here) return; // same page: native hash scrolling or reload
     e.preventDefault();
-    let origin = null;
-    if (a.closest('.lang') && a.dataset.lang !== root.lang) {
+    if (busy) return;
+    if (a.closest('.lang') && a.dataset.lang !== root.lang && !reduced) {
       const r = a.getBoundingClientRect();
-      origin = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    }
-    go(a.href, { origin });
+      langWave(a.href, true, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+    } else go(a.href);
   });
+
+  const warm = (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (internal(a) && a.pathname + a.search !== here) load(a.href).catch(() => {}); };
+  document.addEventListener('pointerover', warm);
+  document.addEventListener('focusin', warm);
+  document.querySelectorAll('.lang a').forEach((a) => { if (a.dataset.lang !== root.lang) load(a.href).catch(() => {}); });
 
   addEventListener('popstate', () => { if (location.pathname + location.search !== here) go(location.href, { push: false }); });
 }
