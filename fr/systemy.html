@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="en" href="../en/systemy.html">
   <link rel="alternate" hreflang="fr" href="../fr/systemy.html">
   <link rel="alternate" hreflang="x-default" href="../systemy.html">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{var b=sessionStorage.getItem('rainrp-lang');if(b){sessionStorage.removeItem('rainrp-lang');window.__lb=JSON.parse(b);document.documentElement.classList.add('lang-in');setTimeout(function(){document.documentElement.classList.remove('lang-in')},2500);addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()})}}catch(e){}</script>
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
@@ -36,7 +36,7 @@
   <section class="flagi" aria-label="Systèmes sur mesure">
     <article class="flag" id="telefon">
       <!-- source: zasoby.md rainrp_telefon -->
-      <div class="flag-head"><h2>Téléphone</h2><p class="meta">à la place de npwd</p></div>
+      <div class="flag-head"><i class="ico ico-phone" aria-hidden="true"></i><h2>Téléphone</h2><p class="meta">à la place de npwd</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/telefon.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Téléphone sur J : contacts, SMS, appels et messagerie.</p>
@@ -45,7 +45,7 @@
     </article>
     <article class="flag" id="policja">
       <!-- source: zasoby.md rainrp_policja -->
-      <div class="flag-head"><h2>Police</h2><p class="meta">à la place de qbx_police</p></div>
+      <div class="flag-head"><i class="ico ico-police" aria-hidden="true"></i><h2>Police</h2><p class="meta">à la place de qbx_police</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/policja.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Menottes, fouille, commissariat, preuves, radar de voiture de patrouille et tablette LSPD avec affaires et mandats.</p>
@@ -54,7 +54,7 @@
     </article>
     <article class="flag" id="inventory">
       <!-- source: zasoby.md rainrp_inventory -->
-      <div class="flag-head"><h2>Inventaire</h2><p class="meta">compatible avec l’API ox_inventory</p></div>
+      <div class="flag-head"><i class="ico ico-grid" aria-hidden="true"></i><h2>Inventaire</h2><p class="meta">compatible avec l’API ox_inventory</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/inventory.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Inventaire en tuiles.</p>
@@ -63,7 +63,7 @@
     </article>
     <article class="flag" id="tuning">
       <!-- source: zasoby.md rainrp_tuning -->
-      <div class="flag-head"><h2>Mécanicien</h2><p class="meta">commandes et flotte dans l’appli de la tablette</p></div>
+      <div class="flag-head"><i class="ico ico-wrench" aria-hidden="true"></i><h2>Mécanicien</h2><p class="meta">commandes et flotte dans l’appli de la tablette</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/tuning.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Atelier, peinture, réparation et appli Mécanicien dans la tablette.</p>
@@ -72,7 +72,7 @@
     </article>
     <article class="flag" id="wyglad">
       <!-- source: zasoby.md rainrp_wyglad -->
-      <div class="flag-head"><h2>Apparence du personnage</h2><p class="meta">à la place de illenium-appearance</p></div>
+      <div class="flag-head"><i class="ico ico-person" aria-hidden="true"></i><h2>Apparence du personnage</h2><p class="meta">à la place de illenium-appearance</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/wyglad.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Créateur, magasins de vêtements, coiffeur, tatouages et tenues.</p>
@@ -138,9 +138,10 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initThunder }] = await Promise.all([import('../js/storm.js'), import('../js/thunder.js')]);
+  const [{ initStorm }, { initThunder }, { initLang }] = await Promise.all([import('../js/storm.js'), import('../js/thunder.js'), import('../js/lang.js')]);
   initStorm(document.querySelector('.storm'));
   initThunder(document.querySelector('.sound'));
+  initLang();
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);

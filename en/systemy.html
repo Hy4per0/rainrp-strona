@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="en" href="../en/systemy.html">
   <link rel="alternate" hreflang="fr" href="../fr/systemy.html">
   <link rel="alternate" hreflang="x-default" href="../systemy.html">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{var b=sessionStorage.getItem('rainrp-lang');if(b){sessionStorage.removeItem('rainrp-lang');window.__lb=JSON.parse(b);document.documentElement.classList.add('lang-in');setTimeout(function(){document.documentElement.classList.remove('lang-in')},2500);addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()})}}catch(e){}</script>
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
@@ -36,7 +36,7 @@
   <section class="flagi" aria-label="Custom systems">
     <article class="flag" id="telefon">
       <!-- source: zasoby.md rainrp_telefon -->
-      <div class="flag-head"><h2>Phone</h2><p class="meta">replaces npwd</p></div>
+      <div class="flag-head"><i class="ico ico-phone" aria-hidden="true"></i><h2>Phone</h2><p class="meta">replaces npwd</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/telefon.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Phone on J: contacts, SMS, calls and mail.</p>
@@ -45,7 +45,7 @@
     </article>
     <article class="flag" id="policja">
       <!-- source: zasoby.md rainrp_policja -->
-      <div class="flag-head"><h2>Police</h2><p class="meta">replaces qbx_police</p></div>
+      <div class="flag-head"><i class="ico ico-police" aria-hidden="true"></i><h2>Police</h2><p class="meta">replaces qbx_police</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/policja.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Handcuffs, searching, police station, evidence, patrol car radar and the LSPD tablet with cases and warrants.</p>
@@ -54,7 +54,7 @@
     </article>
     <article class="flag" id="inventory">
       <!-- source: zasoby.md rainrp_inventory -->
-      <div class="flag-head"><h2>Inventory</h2><p class="meta">compatible with the ox_inventory API</p></div>
+      <div class="flag-head"><i class="ico ico-grid" aria-hidden="true"></i><h2>Inventory</h2><p class="meta">compatible with the ox_inventory API</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/inventory.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">A tile-based inventory.</p>
@@ -63,7 +63,7 @@
     </article>
     <article class="flag" id="tuning">
       <!-- source: zasoby.md rainrp_tuning -->
-      <div class="flag-head"><h2>Mechanic</h2><p class="meta">jobs and fleet in the tablet app</p></div>
+      <div class="flag-head"><i class="ico ico-wrench" aria-hidden="true"></i><h2>Mechanic</h2><p class="meta">jobs and fleet in the tablet app</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/tuning.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Workshop, paint shop, repairs and the Mechanic tablet app.</p>
@@ -72,7 +72,7 @@
     </article>
     <article class="flag" id="wyglad">
       <!-- source: zasoby.md rainrp_wyglad -->
-      <div class="flag-head"><h2>Character appearance</h2><p class="meta">replaces illenium-appearance</p></div>
+      <div class="flag-head"><i class="ico ico-person" aria-hidden="true"></i><h2>Character appearance</h2><p class="meta">replaces illenium-appearance</p></div>
       <div class="flag-body">
         <img class="flag-shot" src="../img/systemy/wyglad.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
         <p class="flag-lead">Creator, clothing stores, barber, tattoos and outfits.</p>
@@ -138,9 +138,10 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initThunder }] = await Promise.all([import('../js/storm.js'), import('../js/thunder.js')]);
+  const [{ initStorm }, { initThunder }, { initLang }] = await Promise.all([import('../js/storm.js'), import('../js/thunder.js'), import('../js/lang.js')]);
   initStorm(document.querySelector('.storm'));
   initThunder(document.querySelector('.sound'));
+  initLang();
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);

@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="en" href="en/pomoc.html">
   <link rel="alternate" hreflang="fr" href="fr/pomoc.html">
   <link rel="alternate" hreflang="x-default" href="pomoc.html">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{var b=sessionStorage.getItem('rainrp-lang');if(b){sessionStorage.removeItem('rainrp-lang');window.__lb=JSON.parse(b);document.documentElement.classList.add('lang-in');setTimeout(function(){document.documentElement.classList.remove('lang-in')},2500);addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()})}}catch(e){}</script>
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -98,9 +98,10 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initThunder }] = await Promise.all([import('./js/storm.js'), import('./js/thunder.js')]);
+  const [{ initStorm }, { initThunder }, { initLang }] = await Promise.all([import('./js/storm.js'), import('./js/thunder.js'), import('./js/lang.js')]);
   initStorm(document.querySelector('.storm'));
   initThunder(document.querySelector('.sound'));
+  initLang();
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);

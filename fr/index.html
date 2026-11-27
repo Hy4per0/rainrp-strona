@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="en" href="../en/index.html">
   <link rel="alternate" hreflang="fr" href="../fr/index.html">
   <link rel="alternate" hreflang="x-default" href="../index.html">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{var b=sessionStorage.getItem('rainrp-lang');if(b){sessionStorage.removeItem('rainrp-lang');window.__lb=JSON.parse(b);document.documentElement.classList.add('lang-in');setTimeout(function(){document.documentElement.classList.remove('lang-in')},2500);addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()})}}catch(e){}</script>
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
@@ -53,13 +53,13 @@
     <h2>Factions</h2>
     <p class="lead">Choisissez-en une pour la mettre en avant.</p>
     <div class="frakcje" role="group" aria-label="Factions">
-      <button type="button" class="f f-1" aria-pressed="false"><strong>Police (LSPD)</strong><span>Menottes, fouille, radar de voiture de patrouille et tablette avec dossiers.</span></button>
-      <button type="button" class="f f-2" aria-pressed="false"><strong>EMS</strong><span>Hôpital, appels et aide aux joueurs à terre.</span></button>
-      <button type="button" class="f f-3" aria-pressed="false"><strong>Tribunal</strong><span>Affaires et jugements entre les mains des personnages.</span></button>
-      <button type="button" class="f f-4" aria-pressed="false"><strong>Prison</strong><span>Peine décomptée côté serveur, avec compteur.</span></button>
-      <button type="button" class="f f-5" aria-pressed="false"><strong>Mécanicien</strong><span>Atelier, peinture et commandes depuis la tablette.</span></button>
-      <button type="button" class="f f-6" aria-pressed="false"><strong>Organisations criminelles et cartel</strong><span>Zones d’influence, intérieurs à soi et missions du cartel.</span></button>
-      <button type="button" class="f f-7" aria-pressed="false"><strong>Métiers civils et petits boulots</strong><span>Scierie, entreprises et jobs pour une soirée.</span></button>
+      <button type="button" class="f f-1" aria-pressed="false"><i class="ico ico-police" aria-hidden="true"></i><strong>Police (LSPD)</strong><span>Menottes, fouille, radar de voiture de patrouille et tablette avec dossiers.</span></button>
+      <button type="button" class="f f-2" aria-pressed="false"><i class="ico ico-ems" aria-hidden="true"></i><strong>EMS</strong><span>Hôpital, appels et aide aux joueurs à terre.</span></button>
+      <button type="button" class="f f-3" aria-pressed="false"><i class="ico ico-court" aria-hidden="true"></i><strong>Tribunal</strong><span>Affaires et jugements entre les mains des personnages.</span></button>
+      <button type="button" class="f f-4" aria-pressed="false"><i class="ico ico-prison" aria-hidden="true"></i><strong>Prison</strong><span>Peine décomptée côté serveur, avec compteur.</span></button>
+      <button type="button" class="f f-5" aria-pressed="false"><i class="ico ico-wrench" aria-hidden="true"></i><strong>Mécanicien</strong><span>Atelier, peinture et commandes depuis la tablette.</span></button>
+      <button type="button" class="f f-6" aria-pressed="false"><i class="ico ico-mask" aria-hidden="true"></i><strong>Organisations criminelles et cartel</strong><span>Zones d’influence, intérieurs à soi et missions du cartel.</span></button>
+      <button type="button" class="f f-7" aria-pressed="false"><i class="ico ico-case" aria-hidden="true"></i><strong>Métiers civils et petits boulots</strong><span>Scierie, entreprises et jobs pour une soirée.</span></button>
     </div>
   </section>
 
@@ -67,11 +67,11 @@
     <h2>Systèmes sur mesure</h2>
     <p class="lead">Écrits de zéro pour ce serveur.</p>
     <ul class="top5">
-      <li><h3>Téléphone</h3><p>Téléphone sur J : contacts, SMS, appels et messagerie.</p><p class="meta">à la place de npwd</p></li>
-      <li><h3>Police</h3><p>Menottes, fouille, commissariat, preuves, radar de voiture de patrouille et tablette LSPD avec affaires et mandats.</p><p class="meta">à la place de qbx_police</p></li>
-      <li><h3>Inventaire</h3><p>Inventaire en tuiles.</p><p class="meta">compatible avec l’API ox_inventory</p></li>
-      <li><h3>Mécanicien</h3><p>Atelier, peinture, réparation et appli Mécanicien dans la tablette.</p><p class="meta">commandes et flotte dans l’appli de la tablette</p></li>
-      <li><h3>Apparence du personnage</h3><p>Créateur, magasins de vêtements, coiffeur, tatouages et tenues.</p><p class="meta">à la place de illenium-appearance</p></li>
+      <li><h3><i class="ico ico-phone" aria-hidden="true"></i>Téléphone</h3><p>Téléphone sur J : contacts, SMS, appels et messagerie.</p><p class="meta">à la place de npwd</p></li>
+      <li><h3><i class="ico ico-police" aria-hidden="true"></i>Police</h3><p>Menottes, fouille, commissariat, preuves, radar de voiture de patrouille et tablette LSPD avec affaires et mandats.</p><p class="meta">à la place de qbx_police</p></li>
+      <li><h3><i class="ico ico-grid" aria-hidden="true"></i>Inventaire</h3><p>Inventaire en tuiles.</p><p class="meta">compatible avec l’API ox_inventory</p></li>
+      <li><h3><i class="ico ico-wrench" aria-hidden="true"></i>Mécanicien</h3><p>Atelier, peinture, réparation et appli Mécanicien dans la tablette.</p><p class="meta">commandes et flotte dans l’appli de la tablette</p></li>
+      <li><h3><i class="ico ico-person" aria-hidden="true"></i>Apparence du personnage</h3><p>Créateur, magasins de vêtements, coiffeur, tatouages et tenues.</p><p class="meta">à la place de illenium-appearance</p></li>
     </ul>
     <p><a href="systemy.html">Tous les systèmes</a></p>
   </section>
@@ -103,9 +103,10 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initReveal }, { initThunder }, { initFrakcje }] = await Promise.all([import('../js/storm.js'), import('../js/reveal.js'), import('../js/thunder.js'), import('../js/frakcje.js')]);
+  const [{ initStorm }, { initReveal }, { initThunder }, { initFrakcje }, { initLang }] = await Promise.all([import('../js/storm.js'), import('../js/reveal.js'), import('../js/thunder.js'), import('../js/frakcje.js'), import('../js/lang.js')]);
   initReveal(initStorm(document.querySelector('.storm')));
   initThunder(document.querySelector('.sound'));
+  initLang();
   initFrakcje(document.querySelector('.frakcje'));
 } catch (e) {
   document.documentElement.classList.remove('js');
