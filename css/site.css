@@ -368,7 +368,6 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .hero-art > * { position: absolute; }
 .mock-phone { right: 3%; top: 0; height: 100%; aspect-ratio: 9 / 18.5; padding: 1.1rem .9rem; border-radius: 2.6rem; display: flex; flex-direction: column; gap: .8rem;
   background: radial-gradient(ellipse at 50% 115%, rgba(var(--spark-rgb), .42), transparent 62%),
-    repeating-linear-gradient(100deg, transparent 0 14px, rgba(167, 234, 255, .05) 14px 15px),
     linear-gradient(180deg, rgb(20, 40, 68), rgb(8, 14, 26));
   border: 6px solid rgb(28, 46, 72); box-shadow: 0 2.5rem 4rem -1.2rem rgba(0, 0, 0, .7), 0 0 0 1px rgba(167, 234, 255, .18);
   transform: perspective(1100px) rotateY(calc(var(--px) * -9deg)) rotateX(calc(var(--py) * 7deg)) rotate(3deg); transition: transform .7s var(--ease), filter .4s var(--ease); }
