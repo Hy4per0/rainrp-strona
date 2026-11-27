@@ -16,7 +16,7 @@
   <link rel="alternate" hreflang="en" href="../en/index.html">
   <link rel="alternate" hreflang="fr" href="../fr/index.html">
   <link rel="alternate" hreflang="x-default" href="../index.html">
-  <script>document.documentElement.classList.add('js');try{var b=sessionStorage.getItem('rainrp-lang');if(b){sessionStorage.removeItem('rainrp-lang');window.__lb=JSON.parse(b);document.documentElement.classList.add('lang-in');setTimeout(function(){document.documentElement.classList.remove('lang-in')},2500);addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()})}}catch(e){}</script>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
@@ -103,11 +103,8 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initReveal }, { initThunder }, { initFrakcje }, { initLang }] = await Promise.all([import('../js/storm.js'), import('../js/reveal.js'), import('../js/thunder.js'), import('../js/frakcje.js'), import('../js/lang.js')]);
-  initReveal(initStorm(document.querySelector('.storm')));
-  initThunder(document.querySelector('.sound'));
-  initLang();
-  initFrakcje(document.querySelector('.frakcje'));
+  const [{ initStorm }, { initNav }] = await Promise.all([import('../js/storm.js'), import('../js/nav.js')]);
+  initNav(initStorm(document.querySelector('.storm')));
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);

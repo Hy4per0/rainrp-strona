@@ -1,11 +1,11 @@
-// Language switch: a shockwave bursts from the clicked button and swallows the page; the new page opens the same way from the same point.
+// Language shockwave: "out" grows a dark disc with an amber ring from the origin (resolves with its canvas), "in" opens a hole from the same point.
 // No full-screen flash: the cover is the page's own dark blue, the only bright things are a thin ring and sparks.
 const SPARK = '255,176,56';
 const BG0 = 'rgb(8,14,26)', BG1 = 'rgb(14,30,52)';
 const OUT_MS = 620, IN_MS = 820;
-const ease = (t) => 1 - Math.pow(1 - t, 3);
+const ease = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)); // expo-out: fast jump, long soft landing
 
-function run(origin, mode) {
+export function burst(origin, mode) {
   const c = document.createElement('canvas');
   c.className = 'lang-fx';
   c.setAttribute('aria-hidden', 'true');
@@ -26,7 +26,7 @@ function run(origin, mode) {
   let prev = t0;
   return new Promise((done) => {
     (function frame(now) {
-      const t = Math.min((now - t0) / ms, 1), dt = Math.min((now - prev) / 1000, 0.05);
+      const t = Math.max(0, Math.min((now - t0) / ms, 1)), dt = Math.max(0, Math.min((now - prev) / 1000, 0.05)); // rAF time can precede t0
       prev = now;
       const r = R * ease(t);
       ctx.clearRect(0, 0, w, h);
@@ -56,30 +56,5 @@ function run(origin, mode) {
       if (t < 1 || (mode === 'in' && sparks.some((s) => s.life > 0))) requestAnimationFrame(frame);
       else { if (mode === 'in') c.remove(); done(c); }
     })(t0);
-  });
-}
-
-export function initLang() {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const root = document.documentElement;
-  const arrival = window.__lb; // set by the inline head script from sessionStorage
-  if (arrival) {
-    if (reduced) root.classList.remove('lang-in');
-    else { const p = run(arrival, 'in'); root.classList.remove('lang-in'); void p; } // first frame is already painted dark by the canvas
-  }
-  addEventListener('pageshow', (e) => { if (e.persisted) document.querySelectorAll('.lang-fx').forEach((n) => n.remove()); });
-
-  let busy = false;
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('.lang a');
-    if (!a || busy || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (reduced || a.dataset.lang === root.lang) return;
-    e.preventDefault();
-    busy = true;
-    const r = a.getBoundingClientRect();
-    const origin = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-    try { sessionStorage.setItem('rainrp-lang', JSON.stringify(origin)); } catch { /* storage blocked: the new page just opens without the burst */ }
-    addEventListener('pageswap', (ev) => ev.viewTransition && ev.viewTransition.skipTransition(), { once: true });
-    run(origin, 'out').then(() => { location.href = a.href; });
   });
 }
