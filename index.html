@@ -8,20 +8,36 @@
   <link rel="alternate" hreflang="en" href="en/index.html">
   <link rel="alternate" hreflang="fr" href="fr/index.html">
   <link rel="alternate" hreflang="x-default" href="index.html">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<canvas class="storm" aria-hidden="true"></canvas>
 <!-- shared:header -->
 <header class="site-header">
   <a class="logo" href="index.html">RainRP</a>
   <nav class="lang" aria-label="Język"><a data-lang="pl" href="index.html" lang="pl">PL</a><a data-lang="en" href="en/index.html" lang="en">EN</a><a data-lang="fr" href="fr/index.html" lang="fr">FR</a></nav>
 </header>
 <!-- /shared:header -->
-<main id="main"></main>
+<main id="main">
+  <section class="hero" data-strike="hero">
+    <h1>RainRP</h1>
+    <p>Start wkrótce</p>
+  </section>
+</main>
 <!-- shared:footer -->
 <footer class="site-footer">
   <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
 </footer>
 <!-- /shared:footer -->
+<script type="module">
+try {
+  const [{ initStorm }, { initReveal }] = await Promise.all([import('./js/storm.js'), import('./js/reveal.js')]);
+  initReveal(initStorm(document.querySelector('.storm')));
+} catch (e) {
+  document.documentElement.classList.remove('js');
+  console.error(e);
+}
+</script>
 </body>
 </html>
