@@ -145,5 +145,5 @@ test('translation must load the same scripts as the Polish page', () => {
   writeFileSync(join(root, 'en', 'a.html'), withJs('en', '../', ['storm']));
   writeFileSync(join(root, 'fr', 'a.html'), withJs('fr', '../', ['storm', 'frakcje']));
   const errs = runChecks(root);
-  assert.ok(has(errs, 'script mismatch') && has(errs, 'en/a.html') && has(errs, 'frakcje') && !has(errs, 'fr/a.html: script'));
+  assert.ok(has(errs, 'script mismatch') && has(errs, 'en/a.html') && has(errs, 'frakcje') && !has(errs, 'fr/a.html vs'));
 });
