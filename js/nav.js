@@ -19,6 +19,8 @@ export function initNav(storm) {
   const lightAll = () => document.querySelectorAll('[data-strike]').forEach((el) => el.classList.add('is-lit'));
   const lightVisible = () => document.querySelectorAll('[data-strike]').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-lit'); });
   const mount = ({ keepLit = false, visibleLit = false } = {}) => {
+    // Sub-pages carry no data-strike in markup: every section and flagship gets struck like the home page.
+    if (!document.querySelector('[data-strike]')) document.querySelectorAll('main > .block, .flag').forEach((el) => el.setAttribute('data-strike', ''));
     initFrakcje(document.querySelector('.frakcje'));
     initGlass();
     initPhone();
