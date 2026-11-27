@@ -25,6 +25,8 @@ async function run(name, ctxOpts, fn) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  // Count flash animations from page start: a single late opacity read cannot see a 380 ms flash.
+  await page.addInitScript(() => { window.__flashes = 0; const a = Element.prototype.animate; Element.prototype.animate = function (...x) { if (this.classList.contains('storm-flash')) window.__flashes++; return a.apply(this, x); }; });
   await page.goto(url);
   await page.waitForTimeout(1500);
   await fn(page);
@@ -36,12 +38,14 @@ await run('motion', {}, async (page) => {
   await page.screenshot({ path: resolve(out, 'storm.png') });
   check(await page.evaluate(() => document.documentElement.classList.contains('js') && !!document.querySelector('.storm-flash')), 'motion: storm initialised (js class kept, flash overlay present)');
   check((await total(page)) > 0, 'motion: page has [data-strike] elements');
-  check((await hiddenCount(page)) === 0, 'motion: hero lit after 1500 ms');
+  // Sections in the first viewport queue behind the 4 s flash limiter, so only the hero (full-screen strike) is due at 1500 ms.
+  check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-strike="hero"]')).opacity === '1'), 'motion: hero lit after 1500 ms');
+  check((await page.evaluate(() => window.__flashes)) >= 1, 'motion: page-load strike fired a flash');
 });
 
 await run('reduced motion', { reducedMotion: 'reduce' }, async (page) => {
   const flash = await page.evaluate(() => [...document.querySelectorAll('.storm-flash')].map((e) => Number(getComputedStyle(e).opacity)));
-  check(flash.every((o) => o === 0), `reduced motion: no .storm-flash opacity > 0 (${flash.length} overlay(s))`);
+  check(flash.every((o) => o === 0) && (await page.evaluate(() => window.__flashes)) === 0, `reduced motion: no flash animation ran (${flash.length} overlay(s))`);
   check((await total(page)) > 0 && (await hiddenCount(page)) === 0, 'reduced motion: all [data-strike] visible');
 });
 

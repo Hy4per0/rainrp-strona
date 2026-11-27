@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Systemy — RainRP</title>
   <meta name="description" content="Autorskie systemy serwera RainRP: garaż, bank, tablet, policja i inne.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Systemy — RainRP">
+  <meta property="og:description" content="Autorskie systemy serwera RainRP: garaż, bank, tablet, policja i inne.">
+  <meta property="og:image" content="img/og.png">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="alternate" hreflang="pl" href="systemy.html">
   <link rel="alternate" hreflang="en" href="en/systemy.html">
@@ -92,7 +96,7 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initThunder }] = await Promise.all([import('js/storm.js'), import('js/thunder.js')]);
+  const [{ initStorm }, { initThunder }] = await Promise.all([import('./js/storm.js'), import('./js/thunder.js')]);
   initStorm(document.querySelector('.storm'));
   initThunder(document.querySelector('.sound'));
 } catch (e) {

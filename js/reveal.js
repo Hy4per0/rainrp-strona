@@ -6,7 +6,9 @@ export function initReveal(storm) {
     if (!('IntersectionObserver' in window)) return lightAll();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (!e.isIntersecting) continue;
+        // Tall sections can never reach 35% of a short viewport (400% zoom): accept 35% of the viewport height instead.
+        const seen = e.intersectionRatio >= 0.35 || (e.rootBounds && e.intersectionRect.height >= 0.35 * e.rootBounds.height);
+        if (!e.isIntersecting || !seen) continue;
         io.unobserve(e.target);
         const el = e.target;
         // The hero (data-strike="hero") gets the full-screen strike, sections a local one.
@@ -14,7 +16,7 @@ export function initReveal(storm) {
           .catch(() => false)
           .then(() => el.classList.add('is-lit'));
       }
-    }, { threshold: 0.35 });
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
     els.forEach((el) => io.observe(el));
   } catch {
     lightAll();

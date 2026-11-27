@@ -5,7 +5,8 @@ export function initThunder(button) {
   let ctx = null;
   let on = false;
   try { on = localStorage.getItem(KEY) === 'on'; } catch { /* storage blocked: stay off */ }
-  const sync = () => button.setAttribute('aria-pressed', String(on));
+  // Pressed only while audio really runs: a stored 'on' has no context until the first click.
+  const sync = () => button.setAttribute('aria-pressed', String(on && !!ctx));
   sync();
 
   function rumble(full) {
@@ -28,13 +29,13 @@ export function initThunder(button) {
   }
 
   button.addEventListener('click', () => {
-    on = !on;
+    on = !(on && ctx);
     try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* ignore */ }
     if (on && !ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (on && ctx.state === 'suspended') ctx.resume();
     sync();
   });
 
-  // Stored 'on' does not start audio until a click creates the context.
+  // Stored 'on' stays silent (and unpressed) until a click creates the context.
   window.addEventListener('rainrp:strike', (e) => { if (on && ctx) rumble(e.detail.full); });
 }

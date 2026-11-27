@@ -13,7 +13,7 @@ function page(lang, name, { header = '', body = '', langAttr = lang, extraHead =
   const alts = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${up}${dirOf(l)}${name}">`).join('')
     + `<link rel="alternate" hreflang="x-default" href="${up}${name}">`;
   const sw = LANGS.map((l) => `<a data-lang="${l}" href="${up}${dirOf(l)}${name}">${l}</a>`).join('');
-  return `<!doctype html><html lang="${langAttr}"><head>${alts}${extraHead}</head><body>`
+  return `<!doctype html><html lang="${langAttr}"><head>${alts}<meta property="og:title" content="t">${extraHead}</head><body>`
     + `<!-- shared:header --><header>${header}${sw}</header><!-- /shared:header -->`
     + `<main>${body}</main><!-- shared:footer --><footer>f</footer><!-- /shared:footer --></body></html>`;
 }
@@ -106,4 +106,19 @@ test('reveal guard catches !important, 0.0 and look-alike .js-* scopes', () => {
 test('external font host in html', () => {
   const bad = page('pl', 'a.html', { extraHead: '<link href="https://fonts.gstatic.com/x.woff2">' });
   assert.ok(has(runChecks(fixture({ 'a.html': bad })), 'external font host'));
+});
+
+test('bare module specifier in import() is reported', () => {
+  const root = fixture({ 'a.html': page('pl', 'a.html', { extraHead: '<script type="module">import(\'js/storm.js\')</script>' }) });
+  assert.ok(has(runChecks(root), 'bare import'));
+});
+
+test('relative import() passes', () => {
+  const root = fixture({ 'a.html': page('pl', 'a.html', { extraHead: '<script type="module">import(\'./js/storm.js\')</script>' }) });
+  assert.deepEqual(runChecks(root), []);
+});
+
+test('page without og:title is reported', () => {
+  const root = fixture({ 'a.html': page('pl', 'a.html').replace('<meta property="og:title" content="t">', '') });
+  assert.ok(has(runChecks(root), 'og:title'));
 });

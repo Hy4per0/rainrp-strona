@@ -71,6 +71,9 @@ export function runChecks(root) {
     }
 
     if (/fonts\.(googleapis|gstatic)\.com/.test(src)) errors.push(`${id}: external font host`);
+    // A bare specifier ('js/x.js') is not a relative path: the module never loads and the storm silently never starts.
+    for (const m of src.matchAll(/import\(\s*['"]([^'"]+)['"]/g)) if (!m[1].startsWith('.')) errors.push(`${id}: bare import specifier ${m[1]}`);
+    if (!/property="og:title"/.test(src)) errors.push(`${id}: missing og:title`);
   }
 
   // Shared blocks must match within one language.
