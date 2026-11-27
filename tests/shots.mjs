@@ -62,6 +62,7 @@ for (const [label, file] of targets) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     await page.goto(u);
+    await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(400);
     if (tag !== 'narrow') await page.screenshot({ path: resolve(out, `${tag}-${label}.png`), fullPage: true });
     else check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `360 px: ${label} has no horizontal scroll`);

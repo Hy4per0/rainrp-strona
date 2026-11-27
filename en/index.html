@@ -110,9 +110,10 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initReveal }, { initThunder }] = await Promise.all([import('../js/storm.js'), import('../js/reveal.js'), import('../js/thunder.js')]);
+  const [{ initStorm }, { initReveal }, { initThunder }, { initFrakcje }] = await Promise.all([import('../js/storm.js'), import('../js/reveal.js'), import('../js/thunder.js'), import('../js/frakcje.js')]);
   initReveal(initStorm(document.querySelector('.storm')));
   initThunder(document.querySelector('.sound'));
+  initFrakcje(document.querySelector('.frakcje'));
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);

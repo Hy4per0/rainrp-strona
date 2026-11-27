@@ -115,7 +115,8 @@ test('bare module specifier in import() is reported', () => {
 });
 
 test('relative import() passes', () => {
-  const root = fixture({ 'a.html': page('pl', 'a.html', { extraHead: '<script type="module">import(\'./js/storm.js\')</script>' }) });
+  const sc = (up) => `<script type="module">import('${up}js/storm.js')</script>`;
+  const root = fixture({ 'a.html': page('pl', 'a.html', { extraHead: sc('./') }), 'en/a.html': page('en', 'a.html', { extraHead: sc('../') }), 'fr/a.html': page('fr', 'a.html', { extraHead: sc('../') }) });
   assert.deepEqual(runChecks(root), []);
 });
 
@@ -135,4 +136,14 @@ test('identical id sets across languages pass', () => {
   const root = fixture();
   for (const l of LANGS) writeFileSync(join(root, dirOf(l), 'a.html'), page(l, 'a.html', { body: '<section id="x"></section>' }));
   assert.deepEqual(runChecks(root), []);
+});
+
+test('translation must load the same scripts as the Polish page', () => {
+  const root = fixture();
+  const withJs = (l, up, list) => page(l, 'a.html', { extraHead: '', body: `<script type="module">${list.map((x) => `import('${up}js/${x}.js')`).join(';')}</script>` });
+  writeFileSync(join(root, 'a.html'), withJs('pl', './', ['storm', 'frakcje']));
+  writeFileSync(join(root, 'en', 'a.html'), withJs('en', '../', ['storm']));
+  writeFileSync(join(root, 'fr', 'a.html'), withJs('fr', '../', ['storm', 'frakcje']));
+  const errs = runChecks(root);
+  assert.ok(has(errs, 'script mismatch') && has(errs, 'en/a.html') && has(errs, 'frakcje') && !has(errs, 'fr/a.html: script'));
 });

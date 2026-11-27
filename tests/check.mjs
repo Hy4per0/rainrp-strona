@@ -82,6 +82,10 @@ export function runChecks(root) {
     const plFile = join(root, name);
     const a = ids(html(plFile)), b = ids(html(file));
     const diff = [...a].filter((x) => !b.has(x)).map((x) => `-${x}`).concat([...b].filter((x) => !a.has(x)).map((x) => `+${x}`));
+    const mods = (h) => new Set([...h.matchAll(/import\(\s*['"][^'"]*?([\w-]+\.js)['"]/g)].map((m) => m[1]));
+    const ma = mods(html(plFile)), mb = mods(html(file));
+    const md = [...ma].filter((x) => !mb.has(x)).map((x) => `-${x}`).concat([...mb].filter((x) => !ma.has(x)).map((x) => `+${x}`));
+    if (md.length) errors.push(`script mismatch ${rel(root, file)} vs ${name}: ${md.join(' ')}`);
     if (diff.length) errors.push(`id mismatch ${rel(root, file)} vs ${name}: ${diff.join(' ')}`);
   }
 
