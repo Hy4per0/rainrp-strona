@@ -67,7 +67,7 @@ test('anchor present passes', () => {
 
 test('hreflang target missing', () => {
   const bad = page('pl', 'a.html').replace('hreflang="fr" href="fr/a.html"', 'hreflang="fr" href="fr/zz.html"');
-  assert.ok(has(runChecks(fixture({ 'a.html': bad })), 'fr/zz.html'));
+  assert.ok(has(runChecks(fixture({ 'a.html': bad })), 'hreflang fr target missing'));
 });
 
 test('language switch must keep the same page', () => {
@@ -95,4 +95,15 @@ test('external font host', () => {
 test('reveal hiding must be scoped to .js', () => {
   assert.ok(has(runChecks(fixture({ 'css/site.css': '[data-strike]:not(.is-lit) { opacity: 0; }' })), 'data-strike'));
   assert.deepEqual(runChecks(fixture({ 'css/site.css': 'html.js [data-strike]:not(.is-lit) { opacity: 0; }' })), []);
+});
+
+test('reveal guard catches !important, 0.0 and look-alike .js-* scopes', () => {
+  for (const css of ['[data-strike] { opacity: 0 !important; }', '[data-strike] { opacity: 0.0; }', '.js-foo [data-strike] { opacity: 0; }']) {
+    assert.ok(has(runChecks(fixture({ 'css/site.css': css })), 'data-strike'), css);
+  }
+});
+
+test('external font host in html', () => {
+  const bad = page('pl', 'a.html', { extraHead: '<link href="https://fonts.gstatic.com/x.woff2">' });
+  assert.ok(has(runChecks(fixture({ 'a.html': bad })), 'external font host'));
 });

@@ -56,7 +56,7 @@ export class FlashLimiter {
   }
 
   allow(nowMs) {
-    if (this.disabled) return false;
+    if (this.disabled || !Number.isFinite(nowMs)) return false; // fail closed on bad timestamps
     const last = this.log[this.log.length - 1];
     if (last !== undefined && nowMs - last < this.minGapMs) return false;
     this.log = this.log.filter((t) => nowMs - t < 1000);

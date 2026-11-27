@@ -65,3 +65,9 @@ test('rainDensity scales with width and shrinks for reduced motion', () => {
   assert.ok(rainDensity(1440, true) <= rainDensity(1440, false) / 4);
   assert.ok(rainDensity(390, false) > 0);
 });
+
+test('FlashLimiter fails closed on bad timestamps', () => {
+  const l = new FlashLimiter();
+  assert.equal(l.allow(0), true);
+  for (const t of [NaN, undefined, 1]) assert.equal(l.allow(t), false);
+});

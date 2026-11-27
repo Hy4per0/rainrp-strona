@@ -61,7 +61,7 @@ export function runChecks(root) {
       if (resolveLink(file, a[2]).target !== want) errors.push(`${id}: data-lang="${a[1]}" must point to ${rel(root, want)}, got ${a[2]}`);
     }
 
-    for (const a of src.matchAll(/\shref="([^"]*)"/g)) {
+    for (const a of src.replace(/<link[^>]*rel="alternate"[^>]*>/g, "").matchAll(/\shref="([^"]*)"/g)) {
       const href = a[1];
       if (/^(https?:|mailto:|tel:|data:)/.test(href) || href === '') continue;
       const { target, hash } = resolveLink(file, href);
@@ -99,9 +99,9 @@ export function runChecks(root) {
     if (/#[0-9a-fA-F]{3,8}\b/.test(bodies) ||/\bhsla?\(/.test(css)) errors.push(`${id}: non-rgb color (use rgb()/rgba())`);
     if (/fonts\.(googleapis|gstatic)\.com/.test(css)) errors.push(`${id}: external font host fonts.googleapis.com`);
     for (const r of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      if (!/opacity\s*:\s*0\s*(;|$)/.test(r[2])) continue;
+      if (!/opacity\s*:\s*0(\.0+)?\s*(!important\s*)?(;|$)/.test(r[2])) continue;
       for (const sel of r[1].split(',')) {
-        if (sel.includes('[data-strike]') && !/(^|[\s>+~])(html)?\.js\b/.test(sel.trim())) errors.push(`${id}: [data-strike] hidden outside .js scope: ${sel.trim()}`);
+        if (sel.includes('[data-strike]') && !/(^|[\s>+~])(html)?\.js(?![\w-])/.test(sel.trim())) errors.push(`${id}: [data-strike] hidden outside .js scope: ${sel.trim()}`);
       }
     }
   }
