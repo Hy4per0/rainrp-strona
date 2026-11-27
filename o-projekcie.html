@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O projekcie — RainRP</title>
+  <meta name="description" content="Co budujemy i jak się z nami skontaktować.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="alternate" hreflang="pl" href="o-projekcie.html">
+  <link rel="alternate" hreflang="en" href="en/o-projekcie.html">
+  <link rel="alternate" hreflang="fr" href="fr/o-projekcie.html">
+  <link rel="alternate" hreflang="x-default" href="o-projekcie.html">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas class="storm" aria-hidden="true"></canvas>
+<!-- shared:header -->
+<header class="site-header">
+  <a class="logo" href="index.html">RainRP</a>
+  <nav class="main" aria-label="Menu"><a href="index.html">Serwer</a><a href="systemy.html">Systemy</a><a href="pomoc.html">Pomoc</a><a href="regulamin.html">Regulamin</a><details class="more"><summary>Wkrótce</summary><div><a href="wkrotce.html#sklep">Sklep</a><a href="wkrotce.html#kolejka">Kolejka</a><a href="wkrotce.html#profil">Profil</a><a href="wkrotce.html#zgloszenia">Zgłoszenia</a></div></details></nav>
+  <a class="btn btn-sm" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <nav class="lang" aria-label="Język"><a data-lang="pl" href="o-projekcie.html" lang="pl">PL</a><a data-lang="en" href="en/o-projekcie.html" lang="en">EN</a><a data-lang="fr" href="fr/o-projekcie.html" lang="fr">FR</a></nav>
+  <button class="sound" type="button" aria-pressed="false">Dźwięk burzy</button>
+</header>
+<!-- /shared:header -->
+<main id="main">
+  <section class="block">
+    <h1>O projekcie</h1>
+    <p class="lead">RainRP to polski serwer FiveM. Piszemy go sami.</p>
+  </section>
+  <section class="block" id="co-budujemy">
+    <h2>Co budujemy</h2>
+    <p>Skrypty serwera w Lua, interfejsy w NUI (HTML, CSS i JavaScript) oraz narzędzia do testów i budowania. Ta strona jest czystym HTML, CSS i JS, bez frameworka.</p>
+    <p>Kod strony: <span class="todo">[do uzupełnienia: adres repo]</span></p>
+  </section>
+  <section class="block" id="kontakt">
+    <h2>Kontakt</h2>
+    <p>Najszybciej przez Discord: <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">discord.gg/Z6Whda5hHA</a></p>
+  </section>
+  <section class="block" id="osoby">
+    <h2>Osoby</h2>
+    <p><span class="todo">[do uzupełnienia: lista osób i ról]</span></p>
+  </section>
+</main>
+<!-- shared:footer -->
+<footer class="site-footer">
+  <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a href="o-projekcie.html">O projekcie</a>
+</footer>
+<!-- /shared:footer -->
+<script type="module">
+try {
+  const [{ initStorm }, { initThunder }] = await Promise.all([import('js/storm.js'), import('js/thunder.js')]);
+  initStorm(document.querySelector('.storm'));
+  initThunder(document.querySelector('.sound'));
+} catch (e) {
+  document.documentElement.classList.remove('js');
+  console.error(e);
+}
+</script>
+</body>
+</html>

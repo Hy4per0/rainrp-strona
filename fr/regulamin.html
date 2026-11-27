@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Règlement — RainRP</title>
+  <meta name="description" content="Règlement — RainRP">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="alternate" hreflang="pl" href="../regulamin.html">
+  <link rel="alternate" hreflang="en" href="../en/regulamin.html">
+  <link rel="alternate" hreflang="fr" href="../fr/regulamin.html">
+  <link rel="alternate" hreflang="x-default" href="../regulamin.html">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<canvas class="storm" aria-hidden="true"></canvas>
+<!-- shared:header -->
+<header class="site-header">
+  <a class="logo" href="../fr/index.html">RainRP</a>
+  <nav class="main" aria-label="Menu"><a href="index.html">Serveur</a><a href="systemy.html">Systèmes</a><a href="pomoc.html">Aide</a><a href="regulamin.html">Règlement</a><details class="more"><summary>Bientôt</summary><div><a href="wkrotce.html#sklep">Boutique</a><a href="wkrotce.html#kolejka">File d’attente</a><a href="wkrotce.html#profil">Profil</a><a href="wkrotce.html#zgloszenia">Signalements</a></div></details></nav>
+  <a class="btn btn-sm" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <nav class="lang" aria-label="Langue"><a data-lang="pl" href="../regulamin.html" lang="pl">PL</a><a data-lang="en" href="../en/regulamin.html" lang="en">EN</a><a data-lang="fr" href="../fr/regulamin.html" lang="fr">FR</a></nav>
+  <button class="sound" type="button" aria-pressed="false">Son de l’orage</button>
+</header>
+<!-- /shared:header -->
+<main id="main">
+  <section class="block">
+    <h1>Règlement</h1>
+    <p class="lead">Traduction à venir. La version polonaise fait foi.</p>
+    <p><a href="../regulamin.html" lang="pl">Version polonaise</a></p>
+  </section>
+</main>
+<!-- shared:footer -->
+<footer class="site-footer">
+  <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a href="o-projekcie.html">À propos</a>
+</footer>
+<!-- /shared:footer -->
+<script type="module">
+try {
+  const [{ initStorm }, { initThunder }] = await Promise.all([import('../js/storm.js'), import('../js/thunder.js')]);
+  initStorm(document.querySelector('.storm'));
+  initThunder(document.querySelector('.sound'));
+} catch (e) {
+  document.documentElement.classList.remove('js');
+  console.error(e);
+}
+</script>
+</body>
+</html>

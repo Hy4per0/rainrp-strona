@@ -108,3 +108,26 @@ html.js [data-strike]:not(.is-lit) { opacity: 0; transform: translateY(1.2em); }
   .steps li { grid-template-columns: 2.5rem 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .f { transition: none; } }
+
+/* Sub-pages: header nav, tables, TOC, lists */
+.site-header .main { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; font-size: .95rem; }
+.site-header .main a, .more summary { color: var(--white); text-decoration: none; cursor: pointer; }
+.site-header .main a:hover, .site-header .main a:focus-visible, .more summary:hover { color: var(--accent); }
+.more { position: relative; }
+.more > div { position: absolute; z-index: 20; top: 100%; left: 0; display: grid; gap: .5rem; min-width: 10rem; padding: .75rem 1rem; background: rgba(8, 14, 26, .95); border: 1px solid rgba(157, 170, 185, .35); }
+.btn-sm { padding: .3rem .9rem; font-size: .9rem; }
+.site-footer { justify-content: flex-start; gap: 1.5rem; }
+main h1 { font-size: clamp(2.2rem, 8vw, 4rem); margin: 3rem 0 1rem; }
+.todo { font: .9rem var(--mono); color: var(--grey); border: 1px dashed rgba(157, 170, 185, .6); padding: .1rem .4rem; overflow-wrap: anywhere; }
+.systemy h2 { font-size: 1.15rem; margin: 0 0 .35rem; }
+.tabela { border-collapse: collapse; width: 100%; max-width: 40rem; margin-top: 1rem; }
+.tabela th, .tabela td { text-align: left; padding: .5rem .75rem .5rem 0; border-top: 1px solid rgba(157, 170, 185, .25); vertical-align: top; }
+.tabela th { font: .85rem var(--mono); color: var(--grey); font-weight: 400; }
+.tabela .key { font-family: var(--mono); color: var(--light); white-space: nowrap; }
+.tabela td:last-child { color: var(--grey); }
+.zasady { max-width: 40rem; margin: 1rem 0 1.5rem; }
+.zasady dt { font-style: italic; font-weight: 700; margin-top: 1rem; }
+.zasady dd { margin: .2rem 0 0; color: var(--grey); }
+.toc { margin-top: 2rem; }
+.toc h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+.toc ol { margin: 0; padding-left: 1.4rem; }

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomoc — RainRP</title>
+  <meta name="description" content="Pierwsze kroki, klawisze i zasady w skrócie na serwerze RainRP.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="alternate" hreflang="pl" href="pomoc.html">
+  <link rel="alternate" hreflang="en" href="en/pomoc.html">
+  <link rel="alternate" hreflang="fr" href="fr/pomoc.html">
+  <link rel="alternate" hreflang="x-default" href="pomoc.html">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas class="storm" aria-hidden="true"></canvas>
+<!-- shared:header -->
+<header class="site-header">
+  <a class="logo" href="index.html">RainRP</a>
+  <nav class="main" aria-label="Menu"><a href="index.html">Serwer</a><a href="systemy.html">Systemy</a><a href="pomoc.html">Pomoc</a><a href="regulamin.html">Regulamin</a><details class="more"><summary>Wkrótce</summary><div><a href="wkrotce.html#sklep">Sklep</a><a href="wkrotce.html#kolejka">Kolejka</a><a href="wkrotce.html#profil">Profil</a><a href="wkrotce.html#zgloszenia">Zgłoszenia</a></div></details></nav>
+  <a class="btn btn-sm" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <nav class="lang" aria-label="Język"><a data-lang="pl" href="pomoc.html" lang="pl">PL</a><a data-lang="en" href="en/pomoc.html" lang="en">EN</a><a data-lang="fr" href="fr/pomoc.html" lang="fr">FR</a></nav>
+  <button class="sound" type="button" aria-pressed="false">Dźwięk burzy</button>
+</header>
+<!-- /shared:header -->
+<main id="main">
+  <section class="block">
+    <h1>Pomoc</h1>
+    <p class="lead">Pierwsze kroki, klawisze i zasady w skrócie. Regulamin jest osobno.</p>
+  </section>
+  <section class="block" id="pierwsze-kroki">
+    <h2>Pierwsze kroki</h2>
+    <ol class="steps">
+      <li>Zainstaluj GTA V Legacy i FiveM ze strony <a href="https://fivem.net" rel="noopener">fivem.net</a>.</li>
+      <li>Wejdź na nasz Discord i przeczytaj zasady.</li>
+      <li>Połącz się z serwerem z listy FiveM albo przez link z Discorda.</li>
+      <li>Stwórz postać: imię, wygląd, pakiet startowy.</li>
+      <li>Wybierz drogę: służby, praca albo ulica.</li>
+    </ol>
+  </section>
+  <section class="block" id="faq">
+    <h2>FAQ</h2>
+    <p><span class="todo">[do uzupełnienia: pytania i odpowiedzi dostarczy administracja]</span></p>
+  </section>
+  <section class="block" id="klawisze">
+    <h2>Klawisze</h2>
+    <!-- source: rainrp_loadscreen/web/config.js klawisze -->
+    <table class="tabela">
+      <thead><tr><th scope="col">Klawisz</th><th scope="col">Działanie</th><th scope="col">Uwaga</th></tr></thead>
+      <tbody>
+        <tr><td class="key">F2</td><td>Ekwipunek</td><td></td></tr>
+        <tr><td class="key">TAB</td><td>Podgląd jedzenia i wody</td><td></td></tr>
+        <tr><td class="key">L ALT</td><td>Interakcja</td><td>konflikt z radiem</td></tr>
+        <tr><td class="key">J</td><td>Telefon</td><td></td></tr>
+        <tr><td class="key">F3</td><td>Menu animacji</td><td></td></tr>
+        <tr><td class="key">F7</td><td>Tryb kinowy</td><td></td></tr>
+        <tr><td class="key">U</td><td>Zamek pojazdu</td><td></td></tr>
+        <tr><td class="key">Y</td><td>Silnik</td><td></td></tr>
+        <tr><td class="key">R</td><td>Przeładowanie</td><td></td></tr>
+        <tr><td class="key">1-5</td><td>Pasek ekwipunku</td><td></td></tr>
+        <tr><td class="key">SHIFT + E</td><td>Pchanie</td><td></td></tr>
+        <tr><td class="key">H</td><td>Zdolność z drzewka rozwoju</td><td></td></tr>
+        <tr><td class="key">Q</td><td>Kamera za lewe ramię</td><td>przy celowaniu</td></tr>
+        <tr><td class="key">F5</td><td>Radar: panel</td><td>tylko policja</td></tr>
+        <tr><td class="key">F6</td><td>Radar: blokada</td><td>tylko policja</td></tr>
+        <tr><td class="key">~</td><td>Zasięg głosu</td><td></td></tr>
+        <tr><td class="key">L ALT</td><td>Radio</td><td>konflikt z interakcją</td></tr>
+        <tr><td class="key">/czat</td><td>Widoczność czatu</td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="block" id="zasady">
+    <h2>Zasady w skrócie</h2>
+    <!-- source: rainrp_loadscreen/web/config.js zasady -->
+    <dl class="zasady">
+      <dt>Zostań w postaci</dt><dd>Cały czas grasz swoją postacią — sprawy spoza gry załatwiaj na Discordzie.</dd>
+      <dt>Zakaz RDM i VDM</dt><dd>Nie zabijaj ani nie potrącaj innych graczy bez powodu fabularnego.</dd>
+      <dt>Zakaz metagamingu</dt><dd>Twoja postać wie tylko to, czego dowiedziała się w grze.</dd>
+      <dt>Zakaz powergamingu</dt><dd>Nie wymuszaj na innych akcji, na które nie mają szansy odpowiedzieć.</dd>
+      <dt>Szanuj życie postaci</dt><dd>Pod bronią boisz się o życie i zachowujesz się realistycznie.</dd>
+      <dt>Szanuj innych graczy</dt><dd>Zero obrażania poza fabułą. Problem zgłoś administracji.</dd>
+    </dl>
+    <p><a href="regulamin.html">Pełny regulamin</a></p>
+  </section>
+</main>
+<!-- shared:footer -->
+<footer class="site-footer">
+  <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a href="o-projekcie.html">O projekcie</a>
+</footer>
+<!-- /shared:footer -->
+<script type="module">
+try {
+  const [{ initStorm }, { initThunder }] = await Promise.all([import('js/storm.js'), import('js/thunder.js')]);
+  initStorm(document.querySelector('.storm'));
+  initThunder(document.querySelector('.sound'));
+} catch (e) {
+  document.documentElement.classList.remove('js');
+  console.error(e);
+}
+</script>
+</body>
+</html>
