@@ -38,7 +38,7 @@ await run('motion', {}, async (page) => {
   await page.screenshot({ path: resolve(out, 'storm.png') });
   check(await page.evaluate(() => document.documentElement.classList.contains('js') && !!document.querySelector('.storm-flash')), 'motion: storm initialised (js class kept, flash overlay present)');
   check((await total(page)) > 0, 'motion: page has [data-strike] elements');
-  // Sections in the first viewport queue behind the 4 s flash limiter, so only the hero (full-screen strike) is due at 1500 ms.
+  // Only the hero is due at 1500 ms; the other sections sit below the first screen.
   check(await page.evaluate(() => getComputedStyle(document.querySelector('[data-strike="hero"]')).opacity === '1'), 'motion: hero lit after 1500 ms');
   check((await page.evaluate(() => window.__flashes)) >= 1, 'motion: page-load strike fired a flash');
 });
