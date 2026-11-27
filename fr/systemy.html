@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Systèmes sur mesure — RainRP</title>
+  <meta name="description" content="Les systèmes de RainRP écrits de zéro pour ce serveur.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Systèmes sur mesure — RainRP">
+  <meta property="og:description" content="Les systèmes de RainRP écrits de zéro pour ce serveur.">
+  <meta property="og:image" content="../img/og.png">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="alternate" hreflang="pl" href="../systemy.html">
+  <link rel="alternate" hreflang="en" href="../en/systemy.html">
+  <link rel="alternate" hreflang="fr" href="../fr/systemy.html">
+  <link rel="alternate" hreflang="x-default" href="../systemy.html">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<canvas class="storm" aria-hidden="true"></canvas>
+<!-- shared:header -->
+<header class="site-header">
+  <a class="logo" href="../fr/index.html">RainRP</a>
+  <nav class="main" aria-label="Menu"><a href="index.html">Serveur</a><a href="systemy.html">Systèmes</a><a href="pomoc.html">Aide</a><a href="regulamin.html">Règlement</a><details class="more"><summary>Bientôt</summary><div><a href="wkrotce.html#sklep">Boutique</a><a href="wkrotce.html#kolejka">File d’attente</a><a href="wkrotce.html#profil">Profil</a><a href="wkrotce.html#zgloszenia">Signalements</a></div></details></nav>
+  <a class="btn btn-sm" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <nav class="lang" aria-label="Langue"><a data-lang="pl" href="../systemy.html" lang="pl">PL</a><a data-lang="en" href="../en/systemy.html" lang="en">EN</a><a data-lang="fr" href="../fr/systemy.html" lang="fr">FR</a></nav>
+  <button class="sound" type="button" aria-pressed="false">Son de l’orage</button>
+</header>
+<!-- /shared:header -->
+<main id="main">
+  <section class="block">
+    <h1>Systèmes sur mesure</h1>
+    <p class="lead">Écrits de zéro pour ce serveur. Les cinq plus gros en premier, le reste dessous.</p>
+  </section>
+  <section class="flagi" aria-label="Systèmes sur mesure">
+    <article class="flag" id="telefon">
+      <!-- source: zasoby.md rainrp_telefon -->
+      <div class="flag-head"><i class="ico ico-phone" aria-hidden="true"></i><h2>Téléphone</h2><p class="meta">à la place de npwd</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/telefon.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Téléphone sur J : contacts, SMS, appels et messagerie.</p>
+        <ul class="fakty"><li>Applications Miasto, Ćwirek et DARKNET en plus des contacts, messages et appels.</li><li>Carte SIM, groupes et appel vidéo.</li><li>Envoi aux personnes à proximité.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="policja">
+      <!-- source: zasoby.md rainrp_policja -->
+      <div class="flag-head"><i class="ico ico-police" aria-hidden="true"></i><h2>Police</h2><p class="meta">à la place de qbx_police</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/policja.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Menottes, fouille, commissariat, preuves, radar de voiture de patrouille et tablette LSPD avec affaires et mandats.</p>
+        <ul class="fakty"><li>Menottes, escorte et fouille.</li><li>Commissariat, preuves et herses sur la route.</li><li>Tablette LSPD : dossiers, affaires, mandats et peines du barème.</li><li>Équipement en objets : GPS, bodycam, gilet avec plaques, cartouches de taser.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="inventory">
+      <!-- source: zasoby.md rainrp_inventory -->
+      <div class="flag-head"><i class="ico ico-grid" aria-hidden="true"></i><h2>Inventaire</h2><p class="meta">compatible avec l’API ox_inventory</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/inventory.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Inventaire en tuiles.</p>
+        <ul class="fakty"><li>Le serveur tranche chaque mouvement, le client ne fait que dessiner.</li><li>Armes et vêtements retirés directement du personnage.</li><li>Fouille des autres joueurs et sacs d’objets au sol.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="tuning">
+      <!-- source: zasoby.md rainrp_tuning -->
+      <div class="flag-head"><i class="ico ico-wrench" aria-hidden="true"></i><h2>Mécanicien</h2><p class="meta">commandes et flotte dans l’appli de la tablette</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/tuning.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Atelier, peinture, réparation et appli Mécanicien dans la tablette.</p>
+        <ul class="fakty"><li>Un projet en cinq modes : pièces, style, intérieur, accessoires et peinture.</li><li>Commande, facture au joueur, puis montage pièce par pièce.</li><li>Cabine de peinture avec portail et démonstration.</li><li>Réparation facturée selon les dégâts.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="wyglad">
+      <!-- source: zasoby.md rainrp_wyglad -->
+      <div class="flag-head"><i class="ico ico-person" aria-hidden="true"></i><h2>Apparence du personnage</h2><p class="meta">à la place de illenium-appearance</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/wyglad.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Créateur, magasins de vêtements, coiffeur, tatouages et tenues.</p>
+        <ul class="fakty"><li>Créateur de nouveau personnage et éditeur d’apparence.</li><li>Boutiques de vêtements et de tenues, coiffeur avec rasages, tatoueur.</li><li>L’apparence est enregistrée avec le personnage et rechargée à la connexion.</li></ul>
+      </div>
+    </article>
+  </section>
+  <section class="block reszta">
+    <details>
+      <summary>Autres systèmes (20)</summary>
+      <ul class="systemy">
+      <!-- source: zasoby.md rainrp_ems -->
+      <li><h3>EMS</h3><p>Hôpital, métier de médecin, appels, appli EMS dans la tablette avec facture et assurance santé à l’accueil.</p><p class="meta">appels avec SMS et expiration</p></li>
+      <!-- source: zasoby.md rainrp_wiezienie -->
+      <li><h3>Prison</h3><p>Peine avec compteur et dépôt.</p><p class="meta">à la place de xt-prison, peine décomptée côté serveur</p></li>
+      <!-- source: zasoby.md rainrp_bw -->
+      <li><h3>Mise à terre et BW</h3><p>Le joueur à terre rampe et peut recevoir de l’adrénaline d’un autre joueur.</p><p class="meta">à la place de qbx_medical</p></li>
+      <!-- source: zasoby.md rainrp_garaz -->
+      <li><h3>Garage</h3><p>Accès depuis la roue du menu, rangement des voitures, dépanneuse et flotte de service.</p><p class="meta">à la place de qbx_garages</p></li>
+      <!-- source: zasoby.md rainrp_kluczyki -->
+      <li><h3>Clés</h3><p>La clé est un objet, verrou sur U, moteur sur Y, crochet.</p><p class="meta">à la place de qbx_vehiclekeys</p></li>
+      <!-- source: zasoby.md rainrp_paliwo -->
+      <li><h3>Station-service</h3><p>Pistolet avec tuyau et paiement après le plein.</p><p class="meta">basé sur ox_fuel</p></li>
+      <!-- source: zasoby.md rainrp_carradio -->
+      <li><h3>Autoradio</h3><p>Musique YouTube pour les occupants de la voiture et jusqu’à 30 m autour.</p><p class="meta">commande /carradio, à côté de la radio GTA</p></li>
+      <!-- source: zasoby.md rainrp_bank -->
+      <li><h3>Banque</h3><p>Distributeur et guichet : dépôts, virements, comptes d’entreprise et partagés, graphique du solde.</p><p class="meta">à la place de Renewed-Banking</p></li>
+      <!-- source: zasoby.md rainrp_firma -->
+      <li><h3>Entreprises et organisations</h3><p>Menu du patron avec personnel et compte d’entreprise en banque, et gangs avec leurs propres intérieurs.</p><p class="meta">à la place de qbx_management</p></li>
+      <!-- source: zasoby.md rainrp_wplywy -->
+      <li><h3>Zones d’influence</h3><p>Les gangs prennent les zones en s’y tenant. Un blip sur la carte montre le propriétaire.</p><p class="meta">20 % de commission sur la vente d’autrui au coin va au gang</p></li>
+      <!-- source: zasoby.md rainrp_napad_sklep -->
+      <li><h3>Braquage de magasin</h3><p>Caisse, petit mot avec le code et coffre-fort.</p><p class="meta">à la place de qbx_storerobbery</p></li>
+      <!-- source: zasoby.md rainrp_ciesla -->
+      <li><h3>Scierie</h3><p>Petit boulot à Paleto : mesure et scie en rythme, assemblage des planches, paie et XP.</p><p class="meta">mesure et scie sur un dessin NUI</p></li>
+      <!-- source: zasoby.md rainrp_postacie -->
+      <li><h3>Choix du personnage</h3><p>Écran de choix sous l’orage : un personnage au parapluie sur Vinewood Blvd.</p><p class="meta">à la place du choix de qbx_core</p></li>
+      <!-- source: zasoby.md rainrp_start -->
+      <li><h3>Pack de départ</h3><p>Téléphone, provisions et l’une de trois voitures choisie dans une scène 3D.</p><p class="meta">un seul écran, commande /pakiet</p></li>
+      <!-- source: zasoby.md rainrp_ratusz -->
+      <li><h3>Mairie</h3><p>Documents au guichet, cartes de documents et documents de départ.</p><p class="meta">à la place de qbx_cityhall</p></li>
+      <!-- source: zasoby.md rainrp_menu_animacji -->
+      <li><h3>Menu des animations</h3><p>Emotes sur F3 avec aperçu sur un clone du personnage et animations à deux.</p><p class="meta">à la place de scully_emotemenu</p></li>
+      <!-- source: zasoby.md rainrp_tablet -->
+      <li><h3>Tablette</h3><p>Une seule interface pour les applis des services, entreprises et organisations.</p><p class="meta">tablette commune au lieu d’outils séparés</p></li>
+      <!-- source: zasoby.md rainrp_menu_pauzy -->
+      <li><h3>Menu sous Échap</h3><p>Menu maison et carte avec vol de caméra.</p><p class="meta">à la place de la pause GTA</p></li>
+      <!-- source: zasoby.md czat -->
+      <li><h3>Chat</h3><p>Un chat à la place de celui d’origine. La commande /czat change la visibilité de la fenêtre.</p><p class="meta">à la place de chat</p></li>
+      <!-- source: zasoby.md rainrp_loadscreen -->
+      <li><h3>Écran de chargement</h3><p>Vitre sous l’orage, règles, touches, verset et musique.</p><p class="meta">à la place de loadscreen</p></li>
+      </ul>
+    </details>
+  </section>
+</main>
+<!-- shared:footer -->
+<footer class="site-footer">
+  <p class="legal">RainRP est un projet communautaire indépendant, créé par des fans. Il n’est ni affilié à Rockstar Games, Take-Two Interactive ou Cfx.re (FiveM), ni autorisé ou parrainé par eux. Grand Theft Auto, GTA V et FiveM sont des marques de leurs propriétaires et n’apparaissent ici qu’à titre d’information. RAINRP IS NOT APPROVED, SPONSORED, OR ENDORSED BY ROCKSTAR GAMES.</p>
+  <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a href="o-projekcie.html">À propos</a>
+  <a href="prawne.html">Mentions légales</a>
+</footer>
+<!-- /shared:footer -->
+<script type="module">
+try {
+  const [{ initStorm }, { initNav }] = await Promise.all([import('../js/storm.js'), import('../js/nav.js')]);
+  initNav(initStorm(document.querySelector('.storm')));
+} catch (e) {
+  document.documentElement.classList.remove('js');
+  console.error(e);
+}
+</script>
+</body>
+</html>

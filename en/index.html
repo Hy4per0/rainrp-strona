@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RainRP — RP server, launching soon</title>
+  <meta name="description" content="Polish FiveM roleplay server with custom-built systems. Launching soon.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RainRP — RP server, launching soon">
+  <meta property="og:description" content="Polish FiveM roleplay server with custom-built systems. Launching soon.">
+  <meta property="og:image" content="../img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" type="image/png" href="../img/favicon.png">
+  <link rel="alternate" hreflang="pl" href="../index.html">
+  <link rel="alternate" hreflang="en" href="../en/index.html">
+  <link rel="alternate" hreflang="fr" href="../fr/index.html">
+  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<canvas class="storm" aria-hidden="true"></canvas>
+<!-- shared:header -->
+<header class="site-header">
+  <a class="logo" href="../en/index.html">RainRP</a>
+  <nav class="main" aria-label="Menu"><a href="index.html">Server</a><a href="systemy.html">Systems</a><a href="pomoc.html">Help</a><a href="regulamin.html">Rules</a><details class="more"><summary>Coming soon</summary><div><a href="wkrotce.html#sklep">Shop</a><a href="wkrotce.html#kolejka">Queue</a><a href="wkrotce.html#profil">Profile</a><a href="wkrotce.html#zgloszenia">Reports</a></div></details></nav>
+  <a class="btn btn-sm" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <nav class="lang" aria-label="Language"><a data-lang="pl" href="../index.html" lang="pl">PL</a><a data-lang="en" href="../en/index.html" lang="en">EN</a><a data-lang="fr" href="../fr/index.html" lang="fr">FR</a></nav>
+  <button class="sound" type="button" aria-pressed="false">Storm sound</button>
+</header>
+<!-- /shared:header -->
+<main id="main">
+  <section class="hero" data-strike="hero">
+    <h1>RainRP</h1>
+    <p class="soon">Launching soon</p>
+    <p class="lead">A Polish FiveM roleplay server. We wrote the garages, bank, tablet and the other systems ourselves.</p>
+    <p><a class="btn btn-spark" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Join Discord</a></p>
+    <div class="hero-art" aria-hidden="true">
+      <div class="mock-phone"><img src="../img/telefon/home.webp" alt="" width="810" height="1728"><img src="../img/telefon/miasto.webp" alt="" width="810" height="1728" loading="lazy"><img src="../img/telefon/bank.webp" alt="" width="810" height="1728" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="block" id="jak-zaczac" data-strike>
+    <h2>How to start</h2>
+    <ol class="steps">
+      <li>Install GTA V Legacy and FiveM from <a href="https://fivem.net" rel="noopener">fivem.net</a>.</li>
+      <li>Join our Discord and read the rules.</li>
+      <li>Connect to the server from the FiveM list or through the link on Discord.</li>
+      <li>Create a character: name, looks, starter pack.</li>
+      <li>Choose your path: emergency services, a job or the street.</li>
+    </ol>
+  </section>
+
+  <section class="block" id="frakcje" data-strike>
+    <h2>Factions</h2>
+    <p class="lead">Select one to highlight it.</p>
+    <div class="frakcje" role="group" aria-label="Factions">
+      <button type="button" class="f f-1" aria-pressed="false"><i class="ico ico-police" aria-hidden="true"></i><strong>Police (LSPD)</strong><span>Handcuffs, searching, patrol car radar and a tablet with records.</span></button>
+      <button type="button" class="f f-2" aria-pressed="false"><i class="ico ico-ems" aria-hidden="true"></i><strong>EMS</strong><span>Hospital, call-outs and help for downed players.</span></button>
+      <button type="button" class="f f-3" aria-pressed="false"><i class="ico ico-court" aria-hidden="true"></i><strong>Court</strong><span>Cases and sentences in the hands of characters.</span></button>
+      <button type="button" class="f f-4" aria-pressed="false"><i class="ico ico-prison" aria-hidden="true"></i><strong>Prison</strong><span>Sentence counted on the server, with a timer.</span></button>
+      <button type="button" class="f f-5" aria-pressed="false"><i class="ico ico-wrench" aria-hidden="true"></i><strong>Mechanic</strong><span>Workshop, paint shop and jobs from the tablet.</span></button>
+      <button type="button" class="f f-6" aria-pressed="false"><i class="ico ico-mask" aria-hidden="true"></i><strong>Criminal organizations and the cartel</strong><span>Zones of influence, their own interiors and cartel jobs.</span></button>
+      <button type="button" class="f f-7" aria-pressed="false"><i class="ico ico-case" aria-hidden="true"></i><strong>Civilian and odd jobs</strong><span>Sawmill, companies and jobs for a single evening.</span></button>
+    </div>
+  </section>
+
+  <section class="block" id="systemy" data-strike>
+    <h2>Custom systems</h2>
+    <p class="lead">Written from scratch for this server.</p>
+    <ul class="top5">
+      <li><h3><i class="ico ico-phone" aria-hidden="true"></i>Phone</h3><p>Phone on J: contacts, SMS, calls and mail.</p><p class="meta">replaces npwd</p></li>
+      <li><h3><i class="ico ico-police" aria-hidden="true"></i>Police</h3><p>Handcuffs, searching, police station, evidence, patrol car radar and the LSPD tablet with cases and warrants.</p><p class="meta">replaces qbx_police</p></li>
+      <li><h3><i class="ico ico-grid" aria-hidden="true"></i>Inventory</h3><p>A tile-based inventory.</p><p class="meta">compatible with the ox_inventory API</p></li>
+      <li><h3><i class="ico ico-wrench" aria-hidden="true"></i>Mechanic</h3><p>Workshop, paint shop, repairs and the Mechanic tablet app.</p><p class="meta">jobs and fleet in the tablet app</p></li>
+      <li><h3><i class="ico ico-person" aria-hidden="true"></i>Character appearance</h3><p>Creator, clothing stores, barber, tattoos and outfits.</p><p class="meta">replaces illenium-appearance</p></li>
+    </ul>
+    <p><a href="systemy.html">All systems</a></p>
+  </section>
+
+  <section class="block" id="galeria" data-strike>
+    <h2>Gallery</h2>
+    <div class="galeria">
+      <figure class="shot"><figcaption>screenshot coming soon</figcaption></figure>
+      <figure class="shot"><figcaption>screenshot coming soon</figcaption></figure>
+      <figure class="shot"><figcaption>screenshot coming soon</figcaption></figure>
+      <figure class="shot"><figcaption>screenshot coming soon</figcaption></figure>
+      <figure class="shot"><figcaption>screenshot coming soon</figcaption></figure>
+      <figure class="shot"><figcaption>screenshot coming soon</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block close" data-strike>
+    <h2>See you on Discord</h2>
+    <p><a class="btn btn-spark" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Join Discord</a></p>
+  </section>
+</main>
+<!-- shared:footer -->
+<footer class="site-footer">
+  <p class="legal">RainRP is an independent, fan-made community project. It is not affiliated with, authorized by or sponsored by Rockstar Games, Take-Two Interactive or Cfx.re (FiveM). Grand Theft Auto, GTA V and FiveM are trademarks of their respective owners and appear here for information only. RAINRP IS NOT APPROVED, SPONSORED, OR ENDORSED BY ROCKSTAR GAMES.</p>
+  <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a href="o-projekcie.html">About</a>
+  <a href="prawne.html">Legal</a>
+</footer>
+<!-- /shared:footer -->
+<script type="module">
+try {
+  const [{ initStorm }, { initNav }] = await Promise.all([import('../js/storm.js'), import('../js/nav.js')]);
+  initNav(initStorm(document.querySelector('.storm')));
+} catch (e) {
+  document.documentElement.classList.remove('js');
+  console.error(e);
+}
+</script>
+</body>
+</html>
