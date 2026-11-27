@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Systems — RainRP</title>
-  <meta name="description" content="Systems — RainRP">
+  <meta name="description" content="Custom RainRP server systems: garage, bank, tablet, police and more.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Systems — RainRP">
-  <meta property="og:description" content="Systems — RainRP">
+  <meta property="og:description" content="Custom RainRP server systems: garage, bank, tablet, police and more.">
   <meta property="og:image" content="../img/og.png">
   <link rel="icon" type="image/png" href="../img/favicon.png">
   <link rel="alternate" hreflang="pl" href="../systemy.html">
@@ -30,9 +30,60 @@
 <!-- /shared:header -->
 <main id="main">
   <section class="block">
-    <h1>Systems</h1>
-    <p class="lead">Translation pending. The Polish version is binding.</p>
-    <p><a href="../systemy.html" lang="pl">Polish version</a></p>
+    <h1>Custom systems</h1>
+    <p class="lead">Written from scratch for this server. The list covers only what is ready to show.</p>
+    <ul class="systemy">
+      <!-- source: zasoby.md rainrp_garaz -->
+      <li><h2>Garage</h2><p>Entry from the wheel menu, parking cars, tow lot and a service fleet.</p><p class="meta">replaces qbx_garages</p></li>
+      <!-- source: zasoby.md rainrp_bank -->
+      <li><h2>Bank</h2><p>ATM and teller window: deposits, transfers, company and shared accounts, balance chart.</p><p class="meta">replaces Renewed-Banking</p></li>
+      <!-- source: zasoby.md rainrp_bw -->
+      <li><h2>Downed state and BW</h2><p>A downed player crawls and can receive adrenaline from another player.</p><p class="meta">replaces qbx_medical</p></li>
+      <!-- source: zasoby.md rainrp_kluczyki -->
+      <li><h2>Car keys</h2><p>A key as an item, lock on U, engine on Y, lockpick.</p><p class="meta">replaces qbx_vehiclekeys</p></li>
+      <!-- source: zasoby.md rainrp_tablet -->
+      <li><h2>Tablet</h2><p>One shell for the apps of services, companies and organizations.</p><p class="meta">one shared tablet instead of separate tools</p></li>
+      <!-- source: zasoby.md rainrp_menu_pauzy -->
+      <li><h2>Esc menu</h2><p>Our own menu and a map with a camera fly-in.</p><p class="meta">replaces the GTA pause menu</p></li>
+      <!-- source: zasoby.md rainrp_wiezienie -->
+      <li><h2>Prison</h2><p>A sentence with a timer and a deposit.</p><p class="meta">replaces xt-prison, sentence counted on the server</p></li>
+      <!-- source: zasoby.md rainrp_policja -->
+      <li><h2>Police</h2><p>Handcuffs, searching, police station, evidence, patrol car radar and the LSPD tablet with cases and warrants.</p><p class="meta">replaces qbx_police</p></li>
+      <!-- source: zasoby.md rainrp_ems -->
+      <li><h2>EMS</h2><p>Hospital, paramedic job, call-outs, the EMS tablet app with invoicing, and health insurance at the reception desk.</p><p class="meta">call-outs with SMS and expiry</p></li>
+      <!-- source: zasoby.md rainrp_tuning -->
+      <li><h2>Mechanic</h2><p>Workshop, paint shop, repairs and the Mechanic tablet app.</p><p class="meta">jobs and fleet in the tablet app</p></li>
+      <!-- source: zasoby.md rainrp_telefon -->
+      <li><h2>Phone</h2><p>Phone on J: contacts, SMS, calls and mail.</p><p class="meta">replaces npwd</p></li>
+      <!-- source: zasoby.md rainrp_inventory -->
+      <li><h2>Inventory</h2><p>A tile-based inventory.</p><p class="meta">compatible with the ox_inventory API</p></li>
+      <!-- source: zasoby.md rainrp_napad_sklep -->
+      <li><h2>Store robbery</h2><p>Cash box, a note with a code and a safe.</p><p class="meta">replaces qbx_storerobbery</p></li>
+      <!-- source: zasoby.md rainrp_ciesla -->
+      <li><h2>Sawmill</h2><p>Odd job in Paleto: measuring and sawing in rhythm, assembling planks, payout and XP.</p><p class="meta">measuring and sawing on an NUI drawing</p></li>
+      <!-- source: zasoby.md rainrp_carradio -->
+      <li><h2>Car radio</h2><p>YouTube music for people in the car and within 30 m of it.</p><p class="meta">command /carradio, alongside the GTA radio</p></li>
+      <!-- source: zasoby.md rainrp_ratusz -->
+      <li><h2>City hall</h2><p>Documents at the desk, document cards and starter documents.</p><p class="meta">replaces qbx_cityhall</p></li>
+      <!-- source: zasoby.md rainrp_wyglad -->
+      <li><h2>Character appearance</h2><p>Creator, clothing stores, barber, tattoos and outfits.</p><p class="meta">replaces illenium-appearance</p></li>
+      <!-- source: zasoby.md rainrp_postacie -->
+      <li><h2>Character selection</h2><p>Selection screen in a storm: a character with an umbrella on Vinewood Blvd.</p><p class="meta">replaces the selection from qbx_core</p></li>
+      <!-- source: zasoby.md rainrp_menu_animacji -->
+      <li><h2>Animation menu</h2><p>Emotes on F3 with a preview on a clone of the character, and animations for two people.</p><p class="meta">replaces scully_emotemenu</p></li>
+      <!-- source: zasoby.md rainrp_loadscreen -->
+      <li><h2>Loading screen</h2><p>A window pane in a storm, rules, keys, a verse and music.</p><p class="meta">replaces loadscreen</p></li>
+      <!-- source: zasoby.md rainrp_start -->
+      <li><h2>Starter pack</h2><p>A phone, provisions and one of three cars chosen in a 3D scene.</p><p class="meta">one screen, command /pakiet</p></li>
+      <!-- source: zasoby.md rainrp_wplywy -->
+      <li><h2>Zones of influence</h2><p>Gangs take over zones by standing in them. A map blip shows the owner.</p><p class="meta">20% commission on others' street sales goes to the gang</p></li>
+      <!-- source: zasoby.md rainrp_firma -->
+      <li><h2>Companies and organizations</h2><p>Boss menu with staff and the company account in the bank, plus gangs with their own interiors.</p><p class="meta">replaces qbx_management</p></li>
+      <!-- source: zasoby.md czat -->
+      <li><h2>Chat</h2><p>Chat instead of the stock one. The /czat command changes the window visibility.</p><p class="meta">replaces chat</p></li>
+      <!-- source: zasoby.md rainrp_paliwo -->
+      <li><h2>Fuel station</h2><p>A pump nozzle with a hose and payment after refuelling.</p><p class="meta">based on ox_fuel</p></li>
+    </ul>
   </section>
 </main>
 <!-- shared:footer -->

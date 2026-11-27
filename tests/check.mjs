@@ -76,6 +76,15 @@ export function runChecks(root) {
     if (!/property="og:title"/.test(src)) errors.push(`${id}: missing og:title`);
   }
 
+  // Every translation keeps the Polish page's ids, so cross-language anchors and switches resolve.
+  for (const { lang, name, file } of files) {
+    if (lang === 'pl') continue;
+    const plFile = join(root, name);
+    const a = ids(html(plFile)), b = ids(html(file));
+    const diff = [...a].filter((x) => !b.has(x)).map((x) => `-${x}`).concat([...b].filter((x) => !a.has(x)).map((x) => `+${x}`));
+    if (diff.length) errors.push(`id mismatch ${rel(root, file)} vs ${name}: ${diff.join(' ')}`);
+  }
+
   // Shared blocks must match within one language.
   for (const l of LANGS) {
     for (const part of ['header', 'footer']) {

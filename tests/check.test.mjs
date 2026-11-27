@@ -61,7 +61,8 @@ test('broken internal link and dangling anchor', () => {
 });
 
 test('anchor present passes', () => {
-  const root = fixture({ 'a.html': page('pl', 'a.html', { body: '<a href="#x">x</a><p id="x"></p>' }) });
+  const body = '<a href="#x">x</a><p id="x"></p>';
+  const root = fixture({ 'a.html': page('pl', 'a.html', { body }), 'en/a.html': page('en', 'a.html', { body }), 'fr/a.html': page('fr', 'a.html', { body }) });
   assert.deepEqual(runChecks(root), []);
 });
 
@@ -121,4 +122,17 @@ test('relative import() passes', () => {
 test('page without og:title is reported', () => {
   const root = fixture({ 'a.html': page('pl', 'a.html').replace('<meta property="og:title" content="t">', '') });
   assert.ok(has(runChecks(root), 'og:title'));
+});
+
+test('id set differing across languages is reported', () => {
+  const root = fixture();
+  writeFileSync(join(root, 'en', 'a.html'), page('en', 'a.html', { body: '<section id="extra"></section>' }));
+  const errs = runChecks(root);
+  assert.ok(has(errs, 'id mismatch') && has(errs, 'en/a.html') && has(errs, 'extra'));
+});
+
+test('identical id sets across languages pass', () => {
+  const root = fixture();
+  for (const l of LANGS) writeFileSync(join(root, dirOf(l), 'a.html'), page(l, 'a.html', { body: '<section id="x"></section>' }));
+  assert.deepEqual(runChecks(root), []);
 });
