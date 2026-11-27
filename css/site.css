@@ -1,0 +1,44 @@
+/* RainRP — shared styles. Colors only as rgb()/rgba(). */
+@font-face { font-family: Saira; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/saira-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: Saira; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/saira-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Saira; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("../fonts/saira-latin-700-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: Saira; font-style: italic; font-weight: 700; font-display: swap;
+  src: url("../fonts/saira-latin-ext-700-italic.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --bg-0: rgb(8, 14, 26);
+  --bg-1: rgb(14, 30, 52);
+  --bg-2: rgb(24, 52, 84);
+  --accent: rgb(69, 185, 241);
+  --light: rgb(167, 234, 255);
+  --white: rgb(245, 248, 252);
+  --grey: rgb(157, 170, 185);
+  --mono: Consolas, ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg-0); }
+body {
+  margin: 0; min-height: 100vh; color: var(--white);
+  font: 400 1rem/1.6 Saira, system-ui, sans-serif;
+  background: linear-gradient(180deg, var(--bg-0), var(--bg-1) 55%, var(--bg-2)) fixed;
+}
+h1, h2, h3, .logo { font-style: italic; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+a:hover, a:focus-visible { color: var(--light); }
+
+.site-header, .site-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+.logo { font-size: 1.5rem; color: var(--white); text-decoration: none; }
+.lang { display: flex; gap: .75rem; font-family: var(--mono); font-size: .85rem; }
+.site-footer { color: var(--grey); font-size: .9rem; }
+main { padding: 0 clamp(1rem, 4vw, 3rem); }
