@@ -29,84 +29,103 @@
 </header>
 <!-- /shared:header -->
 <main id="main">
-  <section class="block systemy-wrap" data-all="All" data-filter="Categories" data-soon="screenshot coming soon">
+  <section class="block">
     <h1>Custom systems</h1>
-    <p class="lead">Written from scratch for this server. The list covers only what is ready to show.</p>
-    <section class="cat" id="sluzby">
-      <h2>Services and law</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_policja -->
-      <li data-k="policja"><h3>Police</h3><p>Handcuffs, searching, police station, evidence, patrol car radar and the LSPD tablet with cases and warrants.</p><p class="meta">replaces qbx_police</p></li>
-      <!-- source: zasoby.md rainrp_ems -->
-      <li data-k="ems"><h3>EMS</h3><p>Hospital, paramedic job, call-outs, the EMS tablet app with invoicing, and health insurance at the reception desk.</p><p class="meta">call-outs with SMS and expiry</p></li>
-      <!-- source: zasoby.md rainrp_wiezienie -->
-      <li data-k="wiezienie"><h3>Prison</h3><p>A sentence with a timer and a deposit.</p><p class="meta">replaces xt-prison, sentence counted on the server</p></li>
-      <!-- source: zasoby.md rainrp_bw -->
-      <li data-k="bw"><h3>Downed state and BW</h3><p>A downed player crawls and can receive adrenaline from another player.</p><p class="meta">replaces qbx_medical</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="pojazdy">
-      <h2>Vehicles</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_garaz -->
-      <li data-k="garaz"><h3>Garage</h3><p>Entry from the wheel menu, parking cars, tow lot and a service fleet.</p><p class="meta">replaces qbx_garages</p></li>
-      <!-- source: zasoby.md rainrp_kluczyki -->
-      <li data-k="kluczyki"><h3>Car keys</h3><p>A key as an item, lock on U, engine on Y, lockpick.</p><p class="meta">replaces qbx_vehiclekeys</p></li>
-      <!-- source: zasoby.md rainrp_tuning -->
-      <li data-k="tuning"><h3>Mechanic</h3><p>Workshop, paint shop, repairs and the Mechanic tablet app.</p><p class="meta">jobs and fleet in the tablet app</p></li>
-      <!-- source: zasoby.md rainrp_paliwo -->
-      <li data-k="paliwo"><h3>Fuel station</h3><p>A pump nozzle with a hose and payment after refuelling.</p><p class="meta">based on ox_fuel</p></li>
-      <!-- source: zasoby.md rainrp_carradio -->
-      <li data-k="carradio"><h3>Car radio</h3><p>YouTube music for people in the car and within 30 m of it.</p><p class="meta">command /carradio, alongside the GTA radio</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="gospodarka">
-      <h2>Economy and street</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_bank -->
-      <li data-k="bank"><h3>Bank</h3><p>ATM and teller window: deposits, transfers, company and shared accounts, balance chart.</p><p class="meta">replaces Renewed-Banking</p></li>
-      <!-- source: zasoby.md rainrp_firma -->
-      <li data-k="firma"><h3>Companies and organizations</h3><p>Boss menu with staff and the company account in the bank, plus gangs with their own interiors.</p><p class="meta">replaces qbx_management</p></li>
-      <!-- source: zasoby.md rainrp_wplywy -->
-      <li data-k="wplywy"><h3>Zones of influence</h3><p>Gangs take over zones by standing in them. A map blip shows the owner.</p><p class="meta">20% commission on others' street sales goes to the gang</p></li>
-      <!-- source: zasoby.md rainrp_napad_sklep -->
-      <li data-k="napad_sklep"><h3>Store robbery</h3><p>Cash box, a note with a code and a safe.</p><p class="meta">replaces qbx_storerobbery</p></li>
-      <!-- source: zasoby.md rainrp_ciesla -->
-      <li data-k="ciesla"><h3>Sawmill</h3><p>Odd job in Paleto: measuring and sawing in rhythm, assembling planks, payout and XP.</p><p class="meta">measuring and sawing on an NUI drawing</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="postac">
-      <h2>Character</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_postacie -->
-      <li data-k="postacie"><h3>Character selection</h3><p>Selection screen in a storm: a character with an umbrella on Vinewood Blvd.</p><p class="meta">replaces the selection from qbx_core</p></li>
-      <!-- source: zasoby.md rainrp_start -->
-      <li data-k="start"><h3>Starter pack</h3><p>A phone, provisions and one of three cars chosen in a 3D scene.</p><p class="meta">one screen, command /pakiet</p></li>
-      <!-- source: zasoby.md rainrp_wyglad -->
-      <li data-k="wyglad"><h3>Character appearance</h3><p>Creator, clothing stores, barber, tattoos and outfits.</p><p class="meta">replaces illenium-appearance</p></li>
-      <!-- source: zasoby.md rainrp_ratusz -->
-      <li data-k="ratusz"><h3>City hall</h3><p>Documents at the desk, document cards and starter documents.</p><p class="meta">replaces qbx_cityhall</p></li>
-      <!-- source: zasoby.md rainrp_menu_animacji -->
-      <li data-k="menu_animacji"><h3>Animation menu</h3><p>Emotes on F3 with a preview on a clone of the character, and animations for two people.</p><p class="meta">replaces scully_emotemenu</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="interfejs">
-      <h2>Interface</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_tablet -->
-      <li data-k="tablet"><h3>Tablet</h3><p>One shell for the apps of services, companies and organizations.</p><p class="meta">one shared tablet instead of separate tools</p></li>
+    <p class="lead">Written from scratch for this server. The five biggest first, the rest below.</p>
+  </section>
+  <section class="flagi" aria-label="Custom systems">
+    <article class="flag" id="telefon">
       <!-- source: zasoby.md rainrp_telefon -->
-      <li data-k="telefon"><h3>Phone</h3><p>Phone on J: contacts, SMS, calls and mail.</p><p class="meta">replaces npwd</p></li>
+      <div class="flag-head"><h2>Phone</h2><p class="meta">replaces npwd</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/telefon.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Phone on J: contacts, SMS, calls and mail.</p>
+        <ul class="fakty"><li>Miasto, Ćwirek and DARKNET apps next to plain contacts, messages and calls.</li><li>SIM card, groups and video calls.</li><li>Sending to people standing nearby.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="policja">
+      <!-- source: zasoby.md rainrp_policja -->
+      <div class="flag-head"><h2>Police</h2><p class="meta">replaces qbx_police</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/policja.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Handcuffs, searching, police station, evidence, patrol car radar and the LSPD tablet with cases and warrants.</p>
+        <ul class="fakty"><li>Handcuffs, escort and searching.</li><li>Station, evidence and spike strips on the road.</li><li>LSPD tablet: records, cases, warrants and sentences from the sentencing table.</li><li>Gear as items: GPS, bodycam, vest with plates, taser cartridges.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="inventory">
       <!-- source: zasoby.md rainrp_inventory -->
-      <li data-k="inventory"><h3>Inventory</h3><p>A tile-based inventory.</p><p class="meta">compatible with the ox_inventory API</p></li>
+      <div class="flag-head"><h2>Inventory</h2><p class="meta">compatible with the ox_inventory API</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/inventory.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">A tile-based inventory.</p>
+        <ul class="fakty"><li>The server rules on every move, the client only draws.</li><li>Weapons and clothes taken off straight from the character.</li><li>Searching other players and bags of items on the ground.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="tuning">
+      <!-- source: zasoby.md rainrp_tuning -->
+      <div class="flag-head"><h2>Mechanic</h2><p class="meta">jobs and fleet in the tablet app</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/tuning.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Workshop, paint shop, repairs and the Mechanic tablet app.</p>
+        <ul class="fakty"><li>A build in five modes: parts, style, interior, extras and paint.</li><li>Order, invoice to the player, then parts fitted one by one.</li><li>Paint booth with a gate and a paint show.</li><li>Repairs priced by the damage.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="wyglad">
+      <!-- source: zasoby.md rainrp_wyglad -->
+      <div class="flag-head"><h2>Character appearance</h2><p class="meta">replaces illenium-appearance</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="../img/systemy/wyglad.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Creator, clothing stores, barber, tattoos and outfits.</p>
+        <ul class="fakty"><li>Creator for new characters and an appearance editor.</li><li>Clothing and outfit shops, a barber with shaves, a tattoo artist.</li><li>Appearance is saved with the character and restored at login.</li></ul>
+      </div>
+    </article>
+  </section>
+  <section class="block reszta">
+    <details>
+      <summary>More systems (20)</summary>
+      <ul class="systemy">
+      <!-- source: zasoby.md rainrp_ems -->
+      <li><h3>EMS</h3><p>Hospital, paramedic job, call-outs, the EMS tablet app with invoicing, and health insurance at the reception desk.</p><p class="meta">call-outs with SMS and expiry</p></li>
+      <!-- source: zasoby.md rainrp_wiezienie -->
+      <li><h3>Prison</h3><p>A sentence with a timer and a deposit.</p><p class="meta">replaces xt-prison, sentence counted on the server</p></li>
+      <!-- source: zasoby.md rainrp_bw -->
+      <li><h3>Downed state and BW</h3><p>A downed player crawls and can receive adrenaline from another player.</p><p class="meta">replaces qbx_medical</p></li>
+      <!-- source: zasoby.md rainrp_garaz -->
+      <li><h3>Garage</h3><p>Entry from the wheel menu, parking cars, tow lot and a service fleet.</p><p class="meta">replaces qbx_garages</p></li>
+      <!-- source: zasoby.md rainrp_kluczyki -->
+      <li><h3>Car keys</h3><p>A key as an item, lock on U, engine on Y, lockpick.</p><p class="meta">replaces qbx_vehiclekeys</p></li>
+      <!-- source: zasoby.md rainrp_paliwo -->
+      <li><h3>Fuel station</h3><p>A pump nozzle with a hose and payment after refuelling.</p><p class="meta">based on ox_fuel</p></li>
+      <!-- source: zasoby.md rainrp_carradio -->
+      <li><h3>Car radio</h3><p>YouTube music for people in the car and within 30 m of it.</p><p class="meta">command /carradio, alongside the GTA radio</p></li>
+      <!-- source: zasoby.md rainrp_bank -->
+      <li><h3>Bank</h3><p>ATM and teller window: deposits, transfers, company and shared accounts, balance chart.</p><p class="meta">replaces Renewed-Banking</p></li>
+      <!-- source: zasoby.md rainrp_firma -->
+      <li><h3>Companies and organizations</h3><p>Boss menu with staff and the company account in the bank, plus gangs with their own interiors.</p><p class="meta">replaces qbx_management</p></li>
+      <!-- source: zasoby.md rainrp_wplywy -->
+      <li><h3>Zones of influence</h3><p>Gangs take over zones by standing in them. A map blip shows the owner.</p><p class="meta">20% commission on others' street sales goes to the gang</p></li>
+      <!-- source: zasoby.md rainrp_napad_sklep -->
+      <li><h3>Store robbery</h3><p>Cash box, a note with a code and a safe.</p><p class="meta">replaces qbx_storerobbery</p></li>
+      <!-- source: zasoby.md rainrp_ciesla -->
+      <li><h3>Sawmill</h3><p>Odd job in Paleto: measuring and sawing in rhythm, assembling planks, payout and XP.</p><p class="meta">measuring and sawing on an NUI drawing</p></li>
+      <!-- source: zasoby.md rainrp_postacie -->
+      <li><h3>Character selection</h3><p>Selection screen in a storm: a character with an umbrella on Vinewood Blvd.</p><p class="meta">replaces the selection from qbx_core</p></li>
+      <!-- source: zasoby.md rainrp_start -->
+      <li><h3>Starter pack</h3><p>A phone, provisions and one of three cars chosen in a 3D scene.</p><p class="meta">one screen, command /pakiet</p></li>
+      <!-- source: zasoby.md rainrp_ratusz -->
+      <li><h3>City hall</h3><p>Documents at the desk, document cards and starter documents.</p><p class="meta">replaces qbx_cityhall</p></li>
+      <!-- source: zasoby.md rainrp_menu_animacji -->
+      <li><h3>Animation menu</h3><p>Emotes on F3 with a preview on a clone of the character, and animations for two people.</p><p class="meta">replaces scully_emotemenu</p></li>
+      <!-- source: zasoby.md rainrp_tablet -->
+      <li><h3>Tablet</h3><p>One shell for the apps of services, companies and organizations.</p><p class="meta">one shared tablet instead of separate tools</p></li>
       <!-- source: zasoby.md rainrp_menu_pauzy -->
-      <li data-k="menu_pauzy"><h3>Esc menu</h3><p>Our own menu and a map with a camera fly-in.</p><p class="meta">replaces the GTA pause menu</p></li>
+      <li><h3>Esc menu</h3><p>Our own menu and a map with a camera fly-in.</p><p class="meta">replaces the GTA pause menu</p></li>
       <!-- source: zasoby.md czat -->
-      <li data-k="czat"><h3>Chat</h3><p>Chat instead of the stock one. The /czat command changes the window visibility.</p><p class="meta">replaces chat</p></li>
+      <li><h3>Chat</h3><p>Chat instead of the stock one. The /czat command changes the window visibility.</p><p class="meta">replaces chat</p></li>
       <!-- source: zasoby.md rainrp_loadscreen -->
-      <li data-k="loadscreen"><h3>Loading screen</h3><p>A window pane in a storm, rules, keys, a verse and music.</p><p class="meta">replaces loadscreen</p></li>
+      <li><h3>Loading screen</h3><p>A window pane in a storm, rules, keys, a verse and music.</p><p class="meta">replaces loadscreen</p></li>
       </ul>
-    </section>
+    </details>
   </section>
 </main>
 <!-- shared:footer -->
@@ -119,10 +138,9 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initThunder }, { initSystemy }] = await Promise.all([import('../js/storm.js'), import('../js/thunder.js'), import('../js/systemy.js')]);
+  const [{ initStorm }, { initThunder }] = await Promise.all([import('../js/storm.js'), import('../js/thunder.js')]);
   initStorm(document.querySelector('.storm'));
   initThunder(document.querySelector('.sound'));
-  initSystemy(document.querySelector('.systemy-wrap'));
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);

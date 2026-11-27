@@ -29,84 +29,103 @@
 </header>
 <!-- /shared:header -->
 <main id="main">
-  <section class="block systemy-wrap" data-all="Wszystkie" data-filter="Kategorie" data-soon="zrzut wkrótce">
+  <section class="block">
     <h1>Autorskie systemy</h1>
-    <p class="lead">Napisane od zera pod ten serwer. Lista obejmuje tylko to, co jest gotowe do pokazania.</p>
-    <section class="cat" id="sluzby">
-      <h2>Służby i prawo</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_policja -->
-      <li data-k="policja"><h3>Policja</h3><p>Kajdanki, przeszukanie, posterunek, dowody, radar radiowozu i tablet LSPD ze sprawami i nakazami.</p><p class="meta">w miejsce qbx_police</p></li>
-      <!-- source: zasoby.md rainrp_ems -->
-      <li data-k="ems"><h3>EMS</h3><p>Szpital, praca medyka, zgłoszenia, apka EMS w tablecie z fakturą i ubezpieczenie zdrowotne na recepcji.</p><p class="meta">zgłoszenia z SMS-em i wygasaniem</p></li>
-      <!-- source: zasoby.md rainrp_wiezienie -->
-      <li data-k="wiezienie"><h3>Więzienie</h3><p>Wyrok z licznikiem i depozytem.</p><p class="meta">w miejsce xt-prison, wyrok liczony na serwerze</p></li>
-      <!-- source: zasoby.md rainrp_bw -->
-      <li data-k="bw"><h3>Powalenie i BW</h3><p>Powalony gracz czołga się i może dostać adrenalinę od innego gracza.</p><p class="meta">w miejsce qbx_medical</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="pojazdy">
-      <h2>Pojazdy</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_garaz -->
-      <li data-k="garaz"><h3>Garaż</h3><p>Wejście z koła menu, odstawianie aut, odholownik i flota służbowa.</p><p class="meta">w miejsce qbx_garages</p></li>
-      <!-- source: zasoby.md rainrp_kluczyki -->
-      <li data-k="kluczyki"><h3>Kluczyki</h3><p>Kluczyk jako przedmiot, zamek pod U, silnik pod Y, wytrych.</p><p class="meta">w miejsce qbx_vehiclekeys</p></li>
-      <!-- source: zasoby.md rainrp_tuning -->
-      <li data-k="tuning"><h3>Mechanik</h3><p>Warsztat, lakiernia, naprawa i apka Mechanik w tablecie.</p><p class="meta">zlecenia i flota w apce tabletu</p></li>
-      <!-- source: zasoby.md rainrp_paliwo -->
-      <li data-k="paliwo"><h3>Stacja paliw</h3><p>Pistolet z wężem i płatność po tankowaniu.</p><p class="meta">na bazie ox_fuel</p></li>
-      <!-- source: zasoby.md rainrp_carradio -->
-      <li data-k="carradio"><h3>Radio auta</h3><p>Muzyka z YouTube dla osób w aucie i do 30 m od niego.</p><p class="meta">komenda /carradio, obok radia GTA</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="gospodarka">
-      <h2>Gospodarka i ulica</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_bank -->
-      <li data-k="bank"><h3>Bank</h3><p>Bankomat i okienko: wpłaty, przelewy, konta firm i wspólne, wykres salda.</p><p class="meta">w miejsce Renewed-Banking</p></li>
-      <!-- source: zasoby.md rainrp_firma -->
-      <li data-k="firma"><h3>Firmy i organizacje</h3><p>Menu szefa z kadrami i kontem firmy w banku oraz gangi z własnymi wnętrzami.</p><p class="meta">w miejsce qbx_management</p></li>
-      <!-- source: zasoby.md rainrp_wplywy -->
-      <li data-k="wplywy"><h3>Strefy wpływów</h3><p>Gangi przejmują strefy, stojąc w nich. Blip na mapie pokazuje właściciela.</p><p class="meta">20% prowizji z cudzej sprzedaży na rogu idzie do gangu</p></li>
-      <!-- source: zasoby.md rainrp_napad_sklep -->
-      <li data-k="napad_sklep"><h3>Napad na sklep</h3><p>Kasetka, karteczka z kodem i sejf.</p><p class="meta">w miejsce qbx_storerobbery</p></li>
-      <!-- source: zasoby.md rainrp_ciesla -->
-      <li data-k="ciesla"><h3>Tartak</h3><p>Praca dorywcza w Paleto: pomiar i piła w rytmie, składanie desek, wypłata i XP.</p><p class="meta">pomiar i piła na rysunku NUI</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="postac">
-      <h2>Postać</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_postacie -->
-      <li data-k="postacie"><h3>Wybór postaci</h3><p>Ekran wyboru w burzy: postać z parasolką na Vinewood Blvd.</p><p class="meta">w miejsce wyboru z qbx_core</p></li>
-      <!-- source: zasoby.md rainrp_start -->
-      <li data-k="start"><h3>Pakiet startowy</h3><p>Telefon, prowiant i jedno z trzech aut wybrane w scenie 3D.</p><p class="meta">jeden ekran, komenda /pakiet</p></li>
-      <!-- source: zasoby.md rainrp_wyglad -->
-      <li data-k="wyglad"><h3>Wygląd postaci</h3><p>Kreator, sklepy z ubraniami, fryzjer, tatuaże i stroje.</p><p class="meta">w miejsce illenium-appearance</p></li>
-      <!-- source: zasoby.md rainrp_ratusz -->
-      <li data-k="ratusz"><h3>Urząd miasta</h3><p>Dokumenty pod oczkiem, karty dokumentów i dokumenty startowe.</p><p class="meta">w miejsce qbx_cityhall</p></li>
-      <!-- source: zasoby.md rainrp_menu_animacji -->
-      <li data-k="menu_animacji"><h3>Menu animacji</h3><p>Emotki pod F3 z podglądem na klonie postaci i animacje dla dwóch osób.</p><p class="meta">w miejsce scully_emotemenu</p></li>
-      </ul>
-    </section>
-    <section class="cat" id="interfejs">
-      <h2>Interfejs</h2>
-      <ul class="systemy">
-      <!-- source: zasoby.md rainrp_tablet -->
-      <li data-k="tablet"><h3>Tablet</h3><p>Jedna powłoka dla apek służb, firm i organizacji.</p><p class="meta">wspólny tablet zamiast osobnych narzędzi</p></li>
+    <p class="lead">Napisane od zera pod ten serwer. Pięć największych na górze, reszta niżej.</p>
+  </section>
+  <section class="flagi" aria-label="Autorskie systemy">
+    <article class="flag" id="telefon">
       <!-- source: zasoby.md rainrp_telefon -->
-      <li data-k="telefon"><h3>Telefon</h3><p>Telefon pod J: kontakty, SMS, połączenia i poczta.</p><p class="meta">w miejsce npwd</p></li>
+      <div class="flag-head"><h2>Telefon</h2><p class="meta">w miejsce npwd</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="./img/systemy/telefon.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Telefon pod J: kontakty, SMS, połączenia i poczta.</p>
+        <ul class="fakty"><li>Aplikacje Miasto, Ćwirek i DARKNET obok zwykłych kontaktów, wiadomości i połączeń.</li><li>Karta SIM, grupy i rozmowa wideo.</li><li>Wysyłanie do osób w pobliżu.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="policja">
+      <!-- source: zasoby.md rainrp_policja -->
+      <div class="flag-head"><h2>Policja</h2><p class="meta">w miejsce qbx_police</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="./img/systemy/policja.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Kajdanki, przeszukanie, posterunek, dowody, radar radiowozu i tablet LSPD ze sprawami i nakazami.</p>
+        <ul class="fakty"><li>Kajdanki, eskorta i przeszukanie.</li><li>Posterunek, dowody i kolczatki na drodze.</li><li>Tablet LSPD: kartoteka, sprawy, nakazy i wyrok z taryfikatora.</li><li>Sprzęt jako przedmioty: GPS, bodycam, kamizelka z wkładami, kartridże paralizatora.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="inventory">
       <!-- source: zasoby.md rainrp_inventory -->
-      <li data-k="inventory"><h3>Ekwipunek</h3><p>Ekwipunek na kafelkach.</p><p class="meta">zgodny z API ox_inventory</p></li>
+      <div class="flag-head"><h2>Ekwipunek</h2><p class="meta">zgodny z API ox_inventory</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="./img/systemy/inventory.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Ekwipunek na kafelkach.</p>
+        <ul class="fakty"><li>Serwer rozstrzyga każdy ruch, klient tylko rysuje.</li><li>Broń i ubrania zdejmowane prosto z postaci.</li><li>Przeszukiwanie innych graczy i worki z rzeczami na ziemi.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="tuning">
+      <!-- source: zasoby.md rainrp_tuning -->
+      <div class="flag-head"><h2>Mechanik</h2><p class="meta">zlecenia i flota w apce tabletu</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="./img/systemy/tuning.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Warsztat, lakiernia, naprawa i apka Mechanik w tablecie.</p>
+        <ul class="fakty"><li>Projekt w pięciu trybach: części, styl, wnętrze, dodatki i lakier.</li><li>Zlecenie, faktura dla gracza i montaż część po części.</li><li>Kabina lakiernicza z bramą i pokazem lakieru.</li><li>Naprawa z ceną liczoną od uszkodzeń.</li></ul>
+      </div>
+    </article>
+    <article class="flag" id="wyglad">
+      <!-- source: zasoby.md rainrp_wyglad -->
+      <div class="flag-head"><h2>Wygląd postaci</h2><p class="meta">w miejsce illenium-appearance</p></div>
+      <div class="flag-body">
+        <img class="flag-shot" src="./img/systemy/wyglad.webp" alt="" width="1280" height="720" loading="lazy" hidden onload="this.hidden=false">
+        <p class="flag-lead">Kreator, sklepy z ubraniami, fryzjer, tatuaże i stroje.</p>
+        <ul class="fakty"><li>Kreator nowej postaci i edytor wyglądu.</li><li>Sklepy z ubraniami i strojami, fryzjer z wygoleniami, tatuażysta.</li><li>Wygląd zapisuje się z postacią i wraca przy logowaniu.</li></ul>
+      </div>
+    </article>
+  </section>
+  <section class="block reszta">
+    <details>
+      <summary>Pozostałe systemy (20)</summary>
+      <ul class="systemy">
+      <!-- source: zasoby.md rainrp_ems -->
+      <li><h3>EMS</h3><p>Szpital, praca medyka, zgłoszenia, apka EMS w tablecie z fakturą i ubezpieczenie zdrowotne na recepcji.</p><p class="meta">zgłoszenia z SMS-em i wygasaniem</p></li>
+      <!-- source: zasoby.md rainrp_wiezienie -->
+      <li><h3>Więzienie</h3><p>Wyrok z licznikiem i depozytem.</p><p class="meta">w miejsce xt-prison, wyrok liczony na serwerze</p></li>
+      <!-- source: zasoby.md rainrp_bw -->
+      <li><h3>Powalenie i BW</h3><p>Powalony gracz czołga się i może dostać adrenalinę od innego gracza.</p><p class="meta">w miejsce qbx_medical</p></li>
+      <!-- source: zasoby.md rainrp_garaz -->
+      <li><h3>Garaż</h3><p>Wejście z koła menu, odstawianie aut, odholownik i flota służbowa.</p><p class="meta">w miejsce qbx_garages</p></li>
+      <!-- source: zasoby.md rainrp_kluczyki -->
+      <li><h3>Kluczyki</h3><p>Kluczyk jako przedmiot, zamek pod U, silnik pod Y, wytrych.</p><p class="meta">w miejsce qbx_vehiclekeys</p></li>
+      <!-- source: zasoby.md rainrp_paliwo -->
+      <li><h3>Stacja paliw</h3><p>Pistolet z wężem i płatność po tankowaniu.</p><p class="meta">na bazie ox_fuel</p></li>
+      <!-- source: zasoby.md rainrp_carradio -->
+      <li><h3>Radio auta</h3><p>Muzyka z YouTube dla osób w aucie i do 30 m od niego.</p><p class="meta">komenda /carradio, obok radia GTA</p></li>
+      <!-- source: zasoby.md rainrp_bank -->
+      <li><h3>Bank</h3><p>Bankomat i okienko: wpłaty, przelewy, konta firm i wspólne, wykres salda.</p><p class="meta">w miejsce Renewed-Banking</p></li>
+      <!-- source: zasoby.md rainrp_firma -->
+      <li><h3>Firmy i organizacje</h3><p>Menu szefa z kadrami i kontem firmy w banku oraz gangi z własnymi wnętrzami.</p><p class="meta">w miejsce qbx_management</p></li>
+      <!-- source: zasoby.md rainrp_wplywy -->
+      <li><h3>Strefy wpływów</h3><p>Gangi przejmują strefy, stojąc w nich. Blip na mapie pokazuje właściciela.</p><p class="meta">20% prowizji z cudzej sprzedaży na rogu idzie do gangu</p></li>
+      <!-- source: zasoby.md rainrp_napad_sklep -->
+      <li><h3>Napad na sklep</h3><p>Kasetka, karteczka z kodem i sejf.</p><p class="meta">w miejsce qbx_storerobbery</p></li>
+      <!-- source: zasoby.md rainrp_ciesla -->
+      <li><h3>Tartak</h3><p>Praca dorywcza w Paleto: pomiar i piła w rytmie, składanie desek, wypłata i XP.</p><p class="meta">pomiar i piła na rysunku NUI</p></li>
+      <!-- source: zasoby.md rainrp_postacie -->
+      <li><h3>Wybór postaci</h3><p>Ekran wyboru w burzy: postać z parasolką na Vinewood Blvd.</p><p class="meta">w miejsce wyboru z qbx_core</p></li>
+      <!-- source: zasoby.md rainrp_start -->
+      <li><h3>Pakiet startowy</h3><p>Telefon, prowiant i jedno z trzech aut wybrane w scenie 3D.</p><p class="meta">jeden ekran, komenda /pakiet</p></li>
+      <!-- source: zasoby.md rainrp_ratusz -->
+      <li><h3>Urząd miasta</h3><p>Dokumenty pod oczkiem, karty dokumentów i dokumenty startowe.</p><p class="meta">w miejsce qbx_cityhall</p></li>
+      <!-- source: zasoby.md rainrp_menu_animacji -->
+      <li><h3>Menu animacji</h3><p>Emotki pod F3 z podglądem na klonie postaci i animacje dla dwóch osób.</p><p class="meta">w miejsce scully_emotemenu</p></li>
+      <!-- source: zasoby.md rainrp_tablet -->
+      <li><h3>Tablet</h3><p>Jedna powłoka dla apek służb, firm i organizacji.</p><p class="meta">wspólny tablet zamiast osobnych narzędzi</p></li>
       <!-- source: zasoby.md rainrp_menu_pauzy -->
-      <li data-k="menu_pauzy"><h3>Menu pod Esc</h3><p>Własne menu i mapa z lotu kamery.</p><p class="meta">w miejsce pauzy GTA</p></li>
+      <li><h3>Menu pod Esc</h3><p>Własne menu i mapa z lotu kamery.</p><p class="meta">w miejsce pauzy GTA</p></li>
       <!-- source: zasoby.md czat -->
-      <li data-k="czat"><h3>Czat</h3><p>Czat zamiast fabrycznego. Komenda /czat zmienia widoczność okna.</p><p class="meta">w miejsce chat</p></li>
+      <li><h3>Czat</h3><p>Czat zamiast fabrycznego. Komenda /czat zmienia widoczność okna.</p><p class="meta">w miejsce chat</p></li>
       <!-- source: zasoby.md rainrp_loadscreen -->
-      <li data-k="loadscreen"><h3>Ekran ładowania</h3><p>Szyba w burzy, zasady, klawisze, werset i muzyka.</p><p class="meta">w miejsce loadscreen</p></li>
+      <li><h3>Ekran ładowania</h3><p>Szyba w burzy, zasady, klawisze, werset i muzyka.</p><p class="meta">w miejsce loadscreen</p></li>
       </ul>
-    </section>
+    </details>
   </section>
 </main>
 <!-- shared:footer -->
@@ -119,10 +138,9 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initThunder }, { initSystemy }] = await Promise.all([import('./js/storm.js'), import('./js/thunder.js'), import('./js/systemy.js')]);
+  const [{ initStorm }, { initThunder }] = await Promise.all([import('./js/storm.js'), import('./js/thunder.js')]);
   initStorm(document.querySelector('.storm'));
   initThunder(document.querySelector('.sound'));
-  initSystemy(document.querySelector('.systemy-wrap'));
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);
