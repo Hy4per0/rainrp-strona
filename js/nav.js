@@ -3,11 +3,10 @@
 // that swaps the words as it passes; other pages drop their elements in from above. Falls back to a normal load on any failure.
 import { initReveal } from './reveal.js';
 import { initThunder } from './thunder.js';
-import { initFrakcje } from './frakcje.js';
 import { wave } from './lang.js';
-import { initGlass } from './glass.js';
 import { initPhone } from './phone3d.js';
 import { initRail } from './rail.js';
+import { initPomoc } from './pomoc.js';
 
 const PARTS = ['.site-header', 'main', '.site-footer'];
 const DROP = 'h1, h2, p, li, .f, .flag, .shot, dt, dd, tr, summary, .hero-art';
@@ -18,10 +17,11 @@ export function initNav(storm) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lightAll = () => document.querySelectorAll('[data-strike]').forEach((el) => el.classList.add('is-lit'));
   const lightVisible = () => document.querySelectorAll('[data-strike]').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-lit'); });
-  const mount = ({ keepLit = false, visibleLit = false } = {}) => {
-    initFrakcje(document.querySelector('.frakcje'));
-    initGlass();
-    initPhone();
+  const mount = ({ keepLit = false, visibleLit = false, live = false } = {}) => {
+    // Sub-pages carry no data-strike in markup: every section and flagship gets struck like the home page.
+    if (!document.querySelector('[data-strike]')) document.querySelectorAll('main > .block, .flag').forEach((el) => el.setAttribute('data-strike', ''));
+    if (!live) initPhone(); // live = the running phone was carried over from the previous language
+    initPomoc();
     if (keepLit) lightAll();
     else { if (visibleLit) lightVisible(); initReveal(storm); }
   };
@@ -88,6 +88,17 @@ export function initNav(storm) {
     root.style.setProperty('--wx', origin.x + 'px');
     root.style.setProperty('--wy', origin.y + scrollY + 'px'); // document coordinates: the wrapper starts at the top of the document
     root.style.setProperty('--wr', '0px');
+    // The phone and glass are the same in every language: lift the running ones out of the masked page so the wave passes under them.
+    const hero = document.querySelector('.hero');
+    const live = hero ? [...hero.querySelectorAll(':scope > .hero-art, :scope > .glass')] : [];
+    let box = null;
+    if (live.length) {
+      const r = hero.getBoundingClientRect();
+      box = document.createElement('div');
+      box.style.cssText = `position:absolute;left:${r.left + scrollX}px;top:${r.top + scrollY}px;width:${r.width}px;height:${r.height}px;pointer-events:none`;
+      box.append(...live);
+      page.after(box);
+    }
     const ready = load(href).then((doc) => {
       if (push) history.pushState({}, '', href); // before building the layer: relative links and images resolve against the new URL
       here = location.pathname + location.search;
@@ -97,6 +108,7 @@ export function initNav(storm) {
       layer.inert = true;
       PARTS.forEach((sel) => layer.append(document.importNode(doc.querySelector(sel), true)));
       layer.querySelectorAll('[data-strike]').forEach((el) => el.classList.add('is-lit'));
+      if (box) layer.querySelectorAll('.hero-art').forEach((el) => el.remove());
       page.after(layer);
       page.classList.add('waving');
       return doc;
@@ -106,13 +118,27 @@ export function initNav(storm) {
     let doc;
     try { doc = await ready; } catch { return; }
     swap(doc);
+    const newHero = document.querySelector('.hero');
+    if (box && newHero) {
+      newHero.querySelector(':scope > .hero-art')?.replaceWith(live.find((el) => el.matches('.hero-art')));
+      live.filter((el) => el.matches('.glass')).forEach((el) => newHero.append(el));
+    }
+    box?.remove();
     page.classList.remove('waving');
     layer.remove();
-    mount({ keepLit: true });
+    mount({ keepLit: true, live: !!(box && newHero) });
+    // Same page, other words: entrance animations (rise, pop, fade-in) must not replay. Infinite ones keep running.
+    document.querySelector('main').getAnimations({ subtree: true })
+      .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).forEach((a) => a.finish());
     busy = false;
   }
 
   async function go(href, { push = true } = {}) {
+    busy = true; // a second click during the fade would start a second swap
+    try { await goNow(href, push); } finally { busy = false; }
+  }
+
+  async function goNow(href, push) {
     const loading = load(href);
     loading.catch(() => {}); // handled below; avoids an unhandled rejection while the exit animation runs
     if (!reduced) await document.querySelector('main').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: EASE, fill: 'forwards' }).finished;
@@ -135,8 +161,9 @@ export function initNav(storm) {
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!internal(a) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.pathname + a.search === here) return; // same page: native hash scrolling or reload
+    if (a.pathname + a.search === here && a.hash) return; // same page with an anchor: native hash scrolling
     e.preventDefault();
+    if (a.pathname + a.search === here) { if (!busy) scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); return; } // the tab you are on: no reload
     if (busy) return;
     if (a.closest('.lang') && a.dataset.lang !== root.lang && !reduced) {
       const r = a.getBoundingClientRect();

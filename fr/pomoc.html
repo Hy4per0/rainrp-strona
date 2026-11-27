@@ -21,14 +21,14 @@
 <canvas class="storm" aria-hidden="true"></canvas>
 <!-- shared:header -->
 <header class="site-header">
-  <a class="logo" href="../fr/index.html">RainRP</a>
+  <a class="logo" href="../fr/index.html"><img src="../img/logo.webp" alt="" width="256" height="256">RainRP</a>
   <nav class="main" aria-label="Menu"><a href="index.html">Serveur</a><a href="systemy.html">Systèmes</a><a href="pomoc.html">Aide</a><a href="regulamin.html">Règlement</a><details class="more"><summary>Bientôt</summary><div><a href="wkrotce.html#sklep">Boutique</a><a href="wkrotce.html#kolejka">File d’attente</a><a href="wkrotce.html#profil">Profil</a><a href="wkrotce.html#zgloszenia">Signalements</a></div></details></nav>
-  <a class="btn btn-sm" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a class="btn btn-sm" href="https://discord.gg/rrp-eu" rel="noopener">Discord</a>
   <nav class="lang" aria-label="Langue"><a data-lang="pl" href="../pomoc.html" lang="pl">PL</a><a data-lang="en" href="../en/pomoc.html" lang="en">EN</a><a data-lang="fr" href="../fr/pomoc.html" lang="fr">FR</a></nav>
   <button class="sound" type="button" aria-pressed="false">Son de l’orage</button>
 </header>
 <!-- /shared:header -->
-<main id="main">
+<main id="main" data-tabs>
   <section class="block">
     <h1>Aide</h1>
     <p class="lead">Premiers pas, touches et règles en bref. Le règlement est à part.</p>
@@ -50,27 +50,27 @@
   <section class="block" id="klawisze">
     <h2>Touches</h2>
     <!-- source: rainrp_loadscreen/web/config.js klawisze -->
-    <table class="tabela">
+    <table class="tabela" data-hint="Survolez une touche en surbrillance">
       <thead><tr><th scope="col">Touche</th><th scope="col">Action</th><th scope="col">Remarque</th></tr></thead>
       <tbody>
-        <tr><td class="key">F2</td><td>Inventaire</td><td></td></tr>
-        <tr><td class="key">TAB</td><td>Aperçu faim et soif</td><td></td></tr>
-        <tr><td class="key">L ALT</td><td>Interaction</td><td>conflit avec la radio</td></tr>
-        <tr><td class="key">J</td><td>Téléphone</td><td></td></tr>
-        <tr><td class="key">F3</td><td>Menu des animations</td><td></td></tr>
-        <tr><td class="key">F7</td><td>Mode cinéma</td><td></td></tr>
-        <tr><td class="key">U</td><td>Verrou du véhicule</td><td></td></tr>
-        <tr><td class="key">Y</td><td>Moteur</td><td></td></tr>
-        <tr><td class="key">R</td><td>Rechargement</td><td></td></tr>
-        <tr><td class="key">1-5</td><td>Barre d’inventaire</td><td></td></tr>
-        <tr><td class="key">SHIFT + E</td><td>Poussée</td><td></td></tr>
-        <tr><td class="key">H</td><td>Compétence de l’arbre de progression</td><td></td></tr>
-        <tr><td class="key">Q</td><td>Caméra sur l’épaule gauche</td><td>en visant</td></tr>
-        <tr><td class="key">F5</td><td>Radar : panneau</td><td>police uniquement</td></tr>
-        <tr><td class="key">F6</td><td>Radar : verrouillage</td><td>police uniquement</td></tr>
-        <tr><td class="key">~</td><td>Portée de la voix</td><td></td></tr>
-        <tr><td class="key">L ALT</td><td>Radio</td><td>conflit avec l’interaction</td></tr>
-        <tr><td class="key">/czat</td><td>Visibilité du chat</td><td></td></tr>
+        <tr><td class="key"><kbd>F2</kbd></td><td>Inventaire</td><td></td></tr>
+        <tr><td class="key"><kbd>TAB</kbd></td><td>Aperçu faim et soif</td><td></td></tr>
+        <tr><td class="key"><kbd>L ALT</kbd></td><td>Interaction</td><td>conflit avec la radio</td></tr>
+        <tr><td class="key"><kbd>J</kbd></td><td>Téléphone</td><td></td></tr>
+        <tr><td class="key"><kbd>F3</kbd></td><td>Menu des animations</td><td></td></tr>
+        <tr><td class="key"><kbd>F7</kbd></td><td>Mode cinéma</td><td></td></tr>
+        <tr><td class="key"><kbd>U</kbd></td><td>Verrou du véhicule</td><td></td></tr>
+        <tr><td class="key"><kbd>Y</kbd></td><td>Moteur</td><td></td></tr>
+        <tr><td class="key"><kbd>R</kbd></td><td>Rechargement</td><td></td></tr>
+        <tr><td class="key"><kbd>1-5</kbd></td><td>Barre d’inventaire</td><td></td></tr>
+        <tr><td class="key"><kbd>SHIFT + E</kbd></td><td>Poussée</td><td></td></tr>
+        <tr><td class="key"><kbd>H</kbd></td><td>Compétence de l’arbre de progression</td><td></td></tr>
+        <tr><td class="key"><kbd>Q</kbd></td><td>Caméra sur l’épaule gauche</td><td>en visant</td></tr>
+        <tr><td class="key"><kbd>F5</kbd></td><td>Radar : panneau</td><td>police uniquement</td></tr>
+        <tr><td class="key"><kbd>F6</kbd></td><td>Radar : verrouillage</td><td>police uniquement</td></tr>
+        <tr><td class="key"><kbd>~</kbd></td><td>Portée de la voix</td><td></td></tr>
+        <tr><td class="key"><kbd>L ALT</kbd></td><td>Radio</td><td>conflit avec l’interaction</td></tr>
+        <tr><td class="key"><kbd>/czat</kbd></td><td>Visibilité du chat</td><td></td></tr>
       </tbody>
     </table>
   </section>
@@ -91,7 +91,7 @@
 <!-- shared:footer -->
 <footer class="site-footer">
   <p class="legal">RainRP est un projet communautaire indépendant, créé par des fans. Il n’est ni affilié à Rockstar Games, Take-Two Interactive ou Cfx.re (FiveM), ni autorisé ou parrainé par eux. Grand Theft Auto, GTA V et FiveM sont des marques de leurs propriétaires et n’apparaissent ici qu’à titre d’information. RAINRP IS NOT APPROVED, SPONSORED, OR ENDORSED BY ROCKSTAR GAMES.</p>
-  <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a href="https://discord.gg/rrp-eu" rel="noopener">Discord</a>
   <a href="o-projekcie.html">À propos</a>
   <a href="prawne.html">Mentions légales</a>
 </footer>
