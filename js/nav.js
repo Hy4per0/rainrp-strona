@@ -6,6 +6,8 @@ import { initThunder } from './thunder.js';
 import { initFrakcje } from './frakcje.js';
 import { wave } from './lang.js';
 import { initGlass } from './glass.js';
+import { initPhone } from './phone3d.js';
+import { initRail } from './rail.js';
 
 const PARTS = ['.site-header', 'main', '.site-footer'];
 const DROP = 'h1, h2, p, li, .f, .flag, .shot, dt, dd, tr, summary, .hero-art';
@@ -19,10 +21,12 @@ export function initNav(storm) {
   const mount = ({ keepLit = false, visibleLit = false } = {}) => {
     initFrakcje(document.querySelector('.frakcje'));
     initGlass();
+    initPhone();
     if (keepLit) lightAll();
     else { if (visibleLit) lightVisible(); initReveal(storm); }
   };
   initThunder(document.querySelector('.sound'));
+  initRail();
   mount();
   if (location.protocol === 'file:') return; // fetch() cannot read file:// pages; plain links keep working
 
@@ -168,7 +172,7 @@ export function initNav(storm) {
     });
 
     // Lightning follows attention: dwelling on the phone, a system card or the main button calls a strike down on it.
-    const AIM = '.hero-art, .flag, .btn-spark';
+    const AIM = '.flag, .btn-spark';
     let aimed = null, timer = 0;
     document.addEventListener('pointerover', (e) => {
       const el = e.target.closest && e.target.closest(AIM);
