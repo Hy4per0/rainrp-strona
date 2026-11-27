@@ -57,3 +57,5 @@ html.js [data-strike]:not(.is-lit) { opacity: 0; transform: translateY(1.2em); }
   [data-strike].is-lit { transition: none; }
   .storm-flash { display: none; }
 }
+.sound { font: inherit; font-size: .85rem; color: var(--grey); background: none; border: 1px solid currentColor; padding: .25rem .6rem; cursor: pointer; }
+.sound[aria-pressed="true"] { color: var(--accent); }

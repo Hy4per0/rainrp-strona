@@ -17,6 +17,7 @@
 <header class="site-header">
   <a class="logo" href="../en/index.html">RainRP</a>
   <nav class="lang" aria-label="Language"><a data-lang="pl" href="../index.html" lang="pl">PL</a><a data-lang="en" href="../en/index.html" lang="en">EN</a><a data-lang="fr" href="../fr/index.html" lang="fr">FR</a></nav>
+  <button class="sound" type="button" aria-pressed="false">Storm sound</button>
 </header>
 <!-- /shared:header -->
 <main id="main">
@@ -32,8 +33,9 @@
 <!-- /shared:footer -->
 <script type="module">
 try {
-  const [{ initStorm }, { initReveal }] = await Promise.all([import('../js/storm.js'), import('../js/reveal.js')]);
+  const [{ initStorm }, { initReveal }, { initThunder }] = await Promise.all([import('../js/storm.js'), import('../js/reveal.js'), import('../js/thunder.js')]);
   initReveal(initStorm(document.querySelector('.storm')));
+  initThunder(document.querySelector('.sound'));
 } catch (e) {
   document.documentElement.classList.remove('js');
   console.error(e);
