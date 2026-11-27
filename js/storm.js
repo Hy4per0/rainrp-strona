@@ -63,7 +63,7 @@ export function initStorm(canvas) {
   flash.setAttribute('aria-hidden', 'true');
   document.body.append(flash);
 
-  let w = 0, h = 0, layers = [[], [], []], splashes = [], wind = 0, windTarget = 0, raf = 0, last = 0, bolt = null, destroyed = false, drift = 0;
+  let w = 0, h = 0, layers = [[], [], []], splashes = [], wind = 0, windTarget = 0, raf = 0, last = 0, bolt = null, destroyed = false, drift = 0, mx = -1e3, my = -1e3;
 
   const newDrop = (li, anywhere) => {
     const L = LAYERS[li];
@@ -148,8 +148,12 @@ export function initStorm(canvas) {
     const slant = Math.tan(((BASE_WIND_DEG + wind) * Math.PI) / 180);
     for (const drops of layers) {
       for (const d of drops) {
+        const py = d.y;
         d.y += d.v * dt; d.x += d.v * slant * dt;
-        if (d.y >= d.gy) {
+        if (d.li > 0 && my >= py && my < d.y && Math.abs(d.x - mx) < 14 && splashes.length < MAX_SPLASHES) { // the pointer is an umbrella: drops burst on it
+          splashes.push({ x: d.x, y: my, r: 5 + d.li * 4, a: 1, age: 0 });
+          Object.assign(d, newDrop(d.li, false));
+        } else if (d.y >= d.gy) {
           if (d.li > 0 && splashes.length < MAX_SPLASHES && rng() < 0.6) splashes.push({ x: d.x, y: d.gy, r: 4 + d.li * 5, a: 0.5 + d.li * 0.25, age: 0 });
           Object.assign(d, newDrop(d.li, false));
         }
@@ -164,7 +168,7 @@ export function initStorm(canvas) {
   function start() { if (!reduced && !raf && !destroyed) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
   const onVisibility = () => (document.hidden ? stop() : start());
-  const onPointer = (e) => { windTarget = (e.clientX / w - 0.5) * 2 * MAX_WIND_DEG; };
+  const onPointer = (e) => { mx = e.clientX; my = e.clientY; windTarget = (e.clientX / w - 0.5) * 2 * MAX_WIND_DEG; };
 
   addEventListener('resize', resize);
   document.addEventListener('visibilitychange', onVisibility);

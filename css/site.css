@@ -229,7 +229,7 @@ html:lang(pl) .lang a[data-lang="pl"], html:lang(en) .lang a[data-lang="en"], ht
 .flag { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem clamp(2rem, 6vw, 5rem); padding: clamp(3rem, 8vh, 5rem) 0; }
 .flag h2 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); margin: 0; }
 .flag .meta { margin: .9rem 0 0; font: .85rem var(--mono); color: var(--light); }
-.flag-lead { margin: 0 0 1.25rem; font-size: 1.3rem; max-width: 46rem; text-wrap: pretty; }
+.flag-lead { margin: 0 0 1.25rem; font-size: 1.3rem; line-height: 1.5; max-width: 46rem; text-wrap: pretty; }
 .flag-shot { border-radius: .9rem; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 1.5rem; border: 1px solid rgba(157, 170, 185, .35); }
 .flag-shot[hidden] { display: none; }
 .fakty { list-style: none; margin: 0; padding: 0; }
@@ -418,3 +418,24 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
   .mp-notif:not(:first-child) { display: none; }
   .mp-notif:first-child { opacity: 1; }
 }
+
+/* ---- Overdrive: rain-on-glass backdrop, glossy spring phone, scroll-driven exit, lightning-struck outline ---- */
+.glass { position: absolute; right: -4vw; top: -6%; width: 64%; height: 112%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.4s var(--ease); }
+.glass.on { opacity: 1; }
+@media (max-width: 56rem) { .glass { display: none; } }
+.mock-phone { transition: filter .4s var(--ease); /* tilt is a JS spring now */
+  background: linear-gradient(calc(115deg + var(--px) * 30deg), rgba(255, 255, 255, .13), transparent 32%),
+    radial-gradient(ellipse at 50% 115%, rgba(var(--spark-rgb), .42), transparent 62%), linear-gradient(180deg, rgb(20, 40, 68), rgb(8, 14, 26)); }
+.struck { animation: struck .7s var(--ease) both; }
+@keyframes struck { from { outline: 2px solid rgba(var(--spark-rgb), .9); outline-offset: .3rem; } to { outline: 2px solid transparent; outline-offset: .9rem; } }
+
+@property --exit { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes leave { to { --exit: 1; } }
+@supports (animation-timeline: scroll()) {
+  .hero-art { animation: leave linear both; animation-timeline: scroll(root); animation-range: 40px 620px; }
+  .mock-phone { scale: calc(1 + var(--exit) * .3); opacity: calc(1 - var(--exit) * .75); }
+  .mock-alert { translate: calc(var(--px) * -26px) calc(var(--py) * -16px - var(--exit) * 200px); opacity: calc(1 - var(--exit) * 1.8); }
+  .mock-radar { translate: calc(var(--px) * -40px + var(--exit) * 60px) calc(var(--py) * -22px - var(--exit) * 260px); opacity: calc(1 - var(--exit) * 1.8); }
+  .mock-inv { translate: calc(var(--px) * -18px) calc(var(--py) * -30px + var(--exit) * 160px); opacity: calc(1 - var(--exit) * 1.8); }
+}
+@media (prefers-reduced-motion: reduce) { .struck { animation: none; } }

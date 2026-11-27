@@ -5,6 +5,7 @@ import { initReveal } from './reveal.js';
 import { initThunder } from './thunder.js';
 import { initFrakcje } from './frakcje.js';
 import { wave } from './lang.js';
+import { initGlass } from './glass.js';
 
 const PARTS = ['.site-header', 'main', '.site-footer'];
 const DROP = 'h1, h2, p, li, .f, .flag, .shot, dt, dd, tr, summary, .hero-art';
@@ -17,6 +18,7 @@ export function initNav(storm) {
   const lightVisible = () => document.querySelectorAll('[data-strike]').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-lit'); });
   const mount = ({ keepLit = false, visibleLit = false } = {}) => {
     initFrakcje(document.querySelector('.frakcje'));
+    initGlass();
     if (keepLit) lightAll();
     else { if (visibleLit) lightVisible(); initReveal(storm); }
   };
@@ -143,19 +145,41 @@ export function initNav(storm) {
   document.addEventListener('focusin', warm);
   document.querySelectorAll('.lang a').forEach((a) => { if (a.dataset.lang !== root.lang) load(a.href).catch(() => {}); });
 
-  // Hero mock: depth parallax from the pointer; the phone brightens when lightning strikes.
+  // Hero mock: the phone follows the pointer on a spring (slight overshoot), the cards drift at other depths; lightning lights the phone.
   if (!reduced) {
-    addEventListener('pointermove', (e) => {
+    const tilt = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0 };
+    const step = () => {
       const art = document.querySelector('.hero-art');
-      if (!art) return;
-      art.style.setProperty('--px', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3));
-      art.style.setProperty('--py', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3));
+      tilt.vx += (tilt.tx - tilt.x) * 0.06; tilt.vy += (tilt.ty - tilt.y) * 0.06;
+      tilt.vx *= 0.82; tilt.vy *= 0.82;
+      tilt.x += tilt.vx; tilt.y += tilt.vy;
+      if (art) { art.style.setProperty('--px', tilt.x.toFixed(3)); art.style.setProperty('--py', tilt.y.toFixed(3)); }
+      tilt.raf = Math.abs(tilt.vx) + Math.abs(tilt.vy) + Math.abs(tilt.tx - tilt.x) + Math.abs(tilt.ty - tilt.y) > 0.002 ? requestAnimationFrame(step) : 0;
+    };
+    addEventListener('pointermove', (e) => {
+      tilt.tx = (e.clientX / innerWidth - 0.5) * 2; tilt.ty = (e.clientY / innerHeight - 0.5) * 2;
+      if (!tilt.raf) tilt.raf = requestAnimationFrame(step);
     }, { passive: true });
     addEventListener('rainrp:strike', () => {
       const art = document.querySelector('.hero-art');
       if (!art) return;
       art.classList.add('zap');
       setTimeout(() => art.classList.remove('zap'), 420);
+    });
+
+    // Lightning follows attention: dwelling on the phone, a system card or the main button calls a strike down on it.
+    const AIM = '.hero-art, .flag, .btn-spark';
+    let aimed = null, timer = 0;
+    document.addEventListener('pointerover', (e) => {
+      const el = e.target.closest && e.target.closest(AIM);
+      if (el === aimed) return;
+      clearTimeout(timer); aimed = el;
+      if (!el) return;
+      timer = setTimeout(async () => {
+        if (!el.isConnected || (await storm.strike(el.getBoundingClientRect())) === false) return;
+        el.classList.add('struck');
+        setTimeout(() => el.classList.remove('struck'), 700);
+      }, 1100);
     });
   }
 
