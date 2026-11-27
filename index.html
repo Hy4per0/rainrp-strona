@@ -23,19 +23,19 @@
 <canvas class="storm" aria-hidden="true"></canvas>
 <!-- shared:header -->
 <header class="site-header">
-  <a class="logo" href="index.html">RainRP</a>
+  <a class="logo" href="index.html"><img src="img/logo.webp" alt="" width="256" height="256">RainRP</a>
   <nav class="main" aria-label="Menu"><a href="index.html">Serwer</a><a href="systemy.html">Systemy</a><a href="pomoc.html">Pomoc</a><a href="regulamin.html">Regulamin</a><details class="more"><summary>Wkrótce</summary><div><a href="wkrotce.html#sklep">Sklep</a><a href="wkrotce.html#kolejka">Kolejka</a><a href="wkrotce.html#profil">Profil</a><a href="wkrotce.html#zgloszenia">Zgłoszenia</a></div></details></nav>
-  <a class="btn btn-sm" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a class="btn btn-sm" href="https://discord.gg/rrp-eu" rel="noopener">Discord</a>
   <nav class="lang" aria-label="Język"><a data-lang="pl" href="index.html" lang="pl">PL</a><a data-lang="en" href="en/index.html" lang="en">EN</a><a data-lang="fr" href="fr/index.html" lang="fr">FR</a></nav>
   <button class="sound" type="button" aria-pressed="false">Dźwięk burzy</button>
 </header>
 <!-- /shared:header -->
 <main id="main">
   <section class="hero" data-strike="hero">
-    <h1>RainRP</h1>
     <p class="soon">Start wkrótce</p>
+    <h1><img class="hero-logo" src="img/logo.webp" alt="" width="256" height="256">RainRP</h1>
     <p class="lead">Polski serwer RP na FiveM. Garaże, bank, tablet i pozostałe systemy napisaliśmy sami.</p>
-    <p><a class="btn btn-spark" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Dołącz na Discorda</a></p>
+    <p class="cta"><a class="btn btn-spark" href="https://discord.gg/rrp-eu" rel="noopener">Dołącz na Discorda</a><a class="btn btn-ghost" href="systemy.html">Zobacz systemy</a></p>
     <div class="hero-art" aria-hidden="true">
       <div class="mock-phone"><img src="img/telefon/home.webp" alt="" width="810" height="1728"><img src="img/telefon/miasto.webp" alt="" width="810" height="1728" loading="lazy"><img src="img/telefon/bank.webp" alt="" width="810" height="1728" loading="lazy"></div>
     </div>
@@ -54,16 +54,15 @@
 
   <section class="block" id="frakcje" data-strike>
     <h2>Frakcje</h2>
-    <p class="lead">Wybierz jedną, żeby ją wyróżnić.</p>
-    <div class="frakcje" role="group" aria-label="Frakcje">
-      <button type="button" class="f f-1" aria-pressed="false"><i class="ico ico-police" aria-hidden="true"></i><strong>Policja (LSPD)</strong><span>Kajdanki, przeszukanie, radar radiowozu i tablet z kartotekami.</span></button>
-      <button type="button" class="f f-2" aria-pressed="false"><i class="ico ico-ems" aria-hidden="true"></i><strong>EMS</strong><span>Szpital, wezwania i pomoc powalonym graczom.</span></button>
-      <button type="button" class="f f-3" aria-pressed="false"><i class="ico ico-court" aria-hidden="true"></i><strong>Sąd</strong><span>Sprawy i wyroki w rękach postaci.</span></button>
-      <button type="button" class="f f-4" aria-pressed="false"><i class="ico ico-prison" aria-hidden="true"></i><strong>Więzienie</strong><span>Wyrok liczony na serwerze, z licznikiem.</span></button>
-      <button type="button" class="f f-5" aria-pressed="false"><i class="ico ico-wrench" aria-hidden="true"></i><strong>Mechanik</strong><span>Warsztat, lakiernia i zlecenia z tabletu.</span></button>
-      <button type="button" class="f f-6" aria-pressed="false"><i class="ico ico-mask" aria-hidden="true"></i><strong>Organizacje przestępcze i kartel</strong><span>Strefy wpływów, własne wnętrza i zlecenia kartelu.</span></button>
-      <button type="button" class="f f-7" aria-pressed="false"><i class="ico ico-case" aria-hidden="true"></i><strong>Praca cywilna i dorywcza</strong><span>Tartak, firmy i prace na jeden wieczór.</span></button>
-    </div>
+    <ul class="frakcje">
+      <li class="f f-1"><i class="ico ico-police" aria-hidden="true"></i><strong>Policja (LSPD)</strong><span>Kajdanki, przeszukanie, radar radiowozu i tablet z kartotekami.</span></li>
+      <li class="f f-2"><i class="ico ico-ems" aria-hidden="true"></i><strong>EMS</strong><span>Szpital, wezwania i pomoc powalonym graczom.</span></li>
+      <li class="f f-3"><i class="ico ico-court" aria-hidden="true"></i><strong>Sąd</strong><span>Sprawy i wyroki w rękach postaci.</span></li>
+      <li class="f f-4"><i class="ico ico-prison" aria-hidden="true"></i><strong>Więzienie</strong><span>Wyrok liczony na serwerze, z licznikiem.</span></li>
+      <li class="f f-5"><i class="ico ico-wrench" aria-hidden="true"></i><strong>Mechanik</strong><span>Warsztat, lakiernia i zlecenia z tabletu.</span></li>
+      <li class="f f-6"><i class="ico ico-mask" aria-hidden="true"></i><strong>Organizacje przestępcze i kartel</strong><span>Strefy wpływów, własne wnętrza i zlecenia kartelu.</span></li>
+      <li class="f f-7"><i class="ico ico-case" aria-hidden="true"></i><strong>Praca cywilna i dorywcza</strong><span>Tartak, firmy i prace na jeden wieczór.</span></li>
+    </ul>
   </section>
 
   <section class="block" id="systemy" data-strike>
@@ -76,7 +75,7 @@
       <li><h3><i class="ico ico-wrench" aria-hidden="true"></i>Mechanik</h3><p>Warsztat, lakiernia, naprawa i apka Mechanik w tablecie.</p><p class="meta">zlecenia i flota w apce tabletu</p></li>
       <li><h3><i class="ico ico-person" aria-hidden="true"></i>Wygląd postaci</h3><p>Kreator, sklepy z ubraniami, fryzjer, tatuaże i stroje.</p><p class="meta">w miejsce illenium-appearance</p></li>
     </ul>
-    <p><a href="systemy.html">Wszystkie systemy</a></p>
+    <p><a class="btn btn-ghost" href="systemy.html">Wszystkie systemy</a></p>
   </section>
 
   <section class="block" id="galeria" data-strike>
@@ -93,13 +92,13 @@
 
   <section class="block close" data-strike>
     <h2>Do zobaczenia na Discordzie</h2>
-    <p><a class="btn btn-spark" href="https://discord.gg/Z6Whda5hHA" rel="noopener">Dołącz na Discorda</a></p>
+    <p><a class="btn btn-spark" href="https://discord.gg/rrp-eu" rel="noopener">Dołącz na Discorda</a></p>
   </section>
 </main>
 <!-- shared:footer -->
 <footer class="site-footer">
   <p class="legal">RainRP to niezależny, fanowski projekt społeczności. Nie jest powiązany z Rockstar Games, Take-Two Interactive ani Cfx.re (FiveM), nie jest przez nie autoryzowany ani sponsorowany. Grand Theft Auto, GTA V i FiveM są znakami towarowymi ich właścicieli i występują tu wyłącznie w celach informacyjnych. RAINRP IS NOT APPROVED, SPONSORED, OR ENDORSED BY ROCKSTAR GAMES.</p>
-  <a href="https://discord.gg/Z6Whda5hHA" rel="noopener">Discord</a>
+  <a href="https://discord.gg/rrp-eu" rel="noopener">Discord</a>
   <a href="o-projekcie.html">O projekcie</a>
   <a href="prawne.html">Informacje prawne</a>
 </footer>

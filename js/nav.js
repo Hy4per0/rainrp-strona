@@ -3,9 +3,7 @@
 // that swaps the words as it passes; other pages drop their elements in from above. Falls back to a normal load on any failure.
 import { initReveal } from './reveal.js';
 import { initThunder } from './thunder.js';
-import { initFrakcje } from './frakcje.js';
 import { wave } from './lang.js';
-import { initGlass } from './glass.js';
 import { initPhone } from './phone3d.js';
 import { initRail } from './rail.js';
 
@@ -21,8 +19,7 @@ export function initNav(storm) {
   const mount = ({ keepLit = false, visibleLit = false, live = false } = {}) => {
     // Sub-pages carry no data-strike in markup: every section and flagship gets struck like the home page.
     if (!document.querySelector('[data-strike]')) document.querySelectorAll('main > .block, .flag').forEach((el) => el.setAttribute('data-strike', ''));
-    initFrakcje(document.querySelector('.frakcje'));
-    if (!live) { initGlass(); initPhone(); } // live = the running phone and glass were carried over from the previous language
+    if (!live) initPhone(); // live = the running phone was carried over from the previous language
     if (keepLit) lightAll();
     else { if (visibleLit) lightVisible(); initReveal(storm); }
   };

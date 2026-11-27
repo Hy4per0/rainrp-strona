@@ -10,7 +10,7 @@ Publiczna strona serwera FiveM RainRP. Pełni trzy role:
 2. **Pomoc dla graczy**: jak zacząć, regulamin, FAQ, klawisze i komendy.
 3. **Ciche portfolio**: strona sama jest dowodem umiejętności zespołu. Ma przyciągnąć zlecenia i uwagę rekruterów, ale nigdzie nie mówi tego wprost. Repo jest publiczne właśnie po to, żeby rekruter mógł zajrzeć w kod.
 
-Serwer **jeszcze nie wystartował**. Główna akcja: wejście na Discorda (`https://discord.gg/Z6Whda5hHA`, ten sam link co w menu pauzy w grze).
+Serwer **jeszcze nie wystartował**. Główna akcja: wejście na Discorda (`https://discord.gg/rrp-eu`, ten sam link co w menu pauzy w grze).
 
 Inspiracja treścią (nie wyglądem): 77roleplay.pl. Bierzemy listę tego, co pokazują. Wygląd nie może ich przypominać.
 

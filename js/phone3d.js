@@ -1,16 +1,17 @@
 // Hero phone: a real 3D body (rounded slab with bevelled edges, WebGL1, no libraries) whose glass is a texture of the in-game phone
-// (screens captured from rainrp_telefon). The loop plays a story: lock screen -> notifications arrive (the phone buzzes) -> unlock -> apps.
+// (screens captured from rainrp_telefon). The loop opens on the apps (first impression = what the phone does), then locks, notifications arrive (buzz), unlock.
 // The sides reflect the storm; lightning lights them. Falls back to the plain image stack when WebGL is missing or motion is reduced.
 const SCREENS = ['lock0', 'lock1', 'lock2', 'lock3', 'home', 'miasto', 'bank'];
-const STORY = [{ i: 0, d: 2.4 }, { i: 1, d: 3, buzz: 1 }, { i: 2, d: 3, buzz: 1 }, { i: 3, d: 3, buzz: 1 }, { i: 4, d: 3.4 }, { i: 5, d: 3.4 }, { i: 6, d: 3.4 }];
+const STORY = [{ i: 4, d: 3.4 }, { i: 5, d: 3.4 }, { i: 6, d: 3.4 }, { i: 0, d: 2.4 }, { i: 1, d: 3, buzz: 1 }, { i: 2, d: 3, buzz: 1 }, { i: 3, d: 3, buzz: 1 }];
 const FADE = 0.45;
 const W = 0.9375, H = 2, D = 0.11, R = 0.125, B = 0.02; // 810 x 1728 px screen, depth ~ real phone
+const FILL = 0.78; // phone height as a share of the canvas height: whole phone in frame, nothing cropped
 
 const VERT = `attribute vec3 aP; attribute vec3 aN; attribute vec2 aUV;
 uniform mat4 uM; uniform mat4 uVP; varying vec3 vN; varying vec3 vW; varying vec2 vUV;
 void main(){ vec4 w=uM*vec4(aP,1.); vW=w.xyz; vN=(uM*vec4(aN,0.)).xyz; vUV=aUV; gl_Position=uVP*w; }`;
 const FRAG = `precision mediump float;
-uniform float uMode; uniform float uMix; uniform float uFlash; uniform float uCam; uniform sampler2D uA; uniform sampler2D uB;
+uniform float uMode; uniform float uMix; uniform float uFlash; uniform float uCam; uniform sampler2D uA; uniform sampler2D uB; uniform vec3 uBody;
 varying vec3 vN; varying vec3 vW; varying vec2 vUV;
 vec3 env(vec3 r){
   float h=r.y*.5+.5; vec3 c=mix(vec3(.02,.04,.09),vec3(.12,.2,.34),h);
@@ -23,6 +24,7 @@ void main(){
   vec3 N=normalize(vN); vec3 V=normalize(vec3(0.,0.,uCam)-vW); vec3 Rf=reflect(-V,N);
   if(uMode<.5){ float f=pow(1.-max(dot(N,V),0.),2.2); vec3 c=vec3(.1,.13,.2)*.7+env(Rf)*(.3+.7*f); gl_FragColor=vec4(c,1.); return; }
   if(uMode<1.5){ gl_FragColor=vec4(vec3(.05,.07,.1)+env(Rf)*.25,1.); return; }
+  vec2 q=abs((vUV-.5)*uBody.xy)-(uBody.xy*.5-uBody.z); if(length(max(q,0.))>uBody.z) discard; // screenshots have square corners; clip to the body
   vec4 t=mix(texture2D(uA,vUV),texture2D(uB,vUV),uMix);
   if(t.a<.01) discard;
   vec3 c=t.rgb+env(Rf)*.1*t.a;
@@ -85,7 +87,7 @@ export function initPhone() {
   for (const [name, size, off] of [['aP', 3, 0], ['aN', 3, 12], ['aUV', 2, 24]]) { const l = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 32, off); }
   const U = (n) => gl.getUniformLocation(prog, n);
   const uM = U('uM'), uVP = U('uVP'), uMode = U('uMode'), uMix = U('uMix'), uFlash = U('uFlash'), uCam = U('uCam');
-  gl.uniform1i(U('uA'), 0); gl.uniform1i(U('uB'), 1);
+  gl.uniform1i(U('uA'), 0); gl.uniform1i(U('uB'), 1); gl.uniform3f(U('uBody'), W, H, R);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   art.append(canvas);
@@ -132,9 +134,9 @@ export function initPhone() {
     flash *= 0.9;
     const buzz = Math.sin((t - buzzAt) * 70) * Math.exp(-(t - buzzAt) * 8) * 0.035;
     const p = Math.min(1, Math.max(0, scrollY / 560)), pe = 1 - (1 - p) * (1 - p);
-    const asp = canvas.width / canvas.height, dist = 1 / (1.18 * Math.tan(FOV / 2)), halfH = dist * Math.tan(FOV / 2);
+    const asp = canvas.width / canvas.height, dist = H / 2 / FILL / Math.tan(FOV / 2);
     const model = [
-      trans(buzz * 0.6 - pe * 0.08, halfH * 0.88 - 1 + pe * 0.35, 0),
+      trans(buzz * 0.6 - pe * 0.08, pe * 0.35, 0),
       rotY(-0.22 + spring.x * 0.4 + Math.sin(t * 0.4) * 0.05 + pe * 0.25),
       rotX(spring.y * 0.14 + Math.sin(t * 0.31) * 0.025),
       rotZ(0.05 + buzz),
