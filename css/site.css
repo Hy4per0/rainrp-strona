@@ -340,3 +340,9 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1px; }
   background: url("../img/skyline.svg") right bottom / contain no-repeat;
   -webkit-mask: linear-gradient(90deg, transparent, rgb(0, 0, 0) 40%); mask: linear-gradient(90deg, transparent, rgb(0, 0, 0) 40%); }
 @media (max-width: 40rem) { .hero::after { width: 100%; height: 38%; right: 0; opacity: .6; } }
+
+/* ---- Language wave: new markup clipped to the ring, old markup masked out inside it ---- */
+.page { position: relative; }
+.page.waving { -webkit-mask-image: radial-gradient(circle at var(--wx) var(--wy), transparent var(--wr), rgb(0, 0, 0) calc(var(--wr) + 2px)); mask-image: radial-gradient(circle at var(--wx) var(--wy), transparent var(--wr), rgb(0, 0, 0) calc(var(--wr) + 2px)); }
+.lang-layer { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; clip-path: circle(var(--wr) at var(--wx) var(--wy)); }
+.lang-layer * { animation: none !important; }
