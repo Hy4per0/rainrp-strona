@@ -427,3 +427,7 @@ html::-webkit-scrollbar { display: none; }
 @media (min-width: 56.01rem) { .kb ~ .tabela { display: none; } }
 @media (max-width: 56rem) { .kb, .kb-out, .kb-cmd { display: none; } }
 @media (prefers-reduced-motion: reduce) { .tabs::after, .kb-k.on { transition: none; } }
+
+/* Systems: the UI shots are cut out (transparent, natural size); only the mechanic shot keeps its own backdrop and frame */
+.flag-shot { width: auto; max-width: 100%; max-height: 30rem; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; filter: drop-shadow(0 1.2rem 2rem rgba(0, 0, 0, .55)); }
+.flag-shot-ramka { width: 100%; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid rgba(157, 170, 185, .35); border-radius: .9rem; filter: none; }
