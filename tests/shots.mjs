@@ -53,5 +53,21 @@ await run('no JS', { javaScriptEnabled: false }, async (page) => {
   check((await total(page)) > 0 && (await hiddenCount(page)) === 0, 'no JS: all [data-strike] visible');
 });
 
+// Full-page captures at desktop and phone widths, plus a horizontal-scroll check at 360 px (long PL/FR words).
+const PAGES = ['index', 'systemy', 'pomoc', 'regulamin', 'wkrotce', 'o-projekcie', 'prawne'];
+const targets = [...PAGES.map((n) => [n, `${n}.html`]), ['en-index', 'en/index.html'], ['fr-index', 'fr/index.html']];
+for (const [label, file] of targets) {
+  const u = pathToFileURL(resolve(root, file)).href;
+  for (const [tag, w, h] of [['desktop', 1440, 900], ['mobile', 390, 844], ['narrow', 360, 780]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto(u);
+    await page.waitForTimeout(400);
+    if (tag !== 'narrow') await page.screenshot({ path: resolve(out, `${tag}-${label}.png`), fullPage: true });
+    else check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `360 px: ${label} has no horizontal scroll`);
+    await ctx.close();
+  }
+}
+
 await browser.close();
 process.exit(failures.length ? 1 : 0);
