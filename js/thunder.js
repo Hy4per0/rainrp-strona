@@ -28,11 +28,30 @@ export function initThunder(button) {
     src.start(t0); src.stop(t0 + len + 0.5);
   }
 
+  // Steady rain bed: looped noise, band-limited to the hiss of drops, quiet under the thunder.
+  function rain() {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 500;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5000;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 1.5);
+    src.connect(hp).connect(lp).connect(g).connect(ctx.destination);
+    src.start();
+  }
+
+  // Far thunder without a visible strike, so the storm is heard between flashes.
+  const distant = () => setTimeout(() => { if (on && ctx && !document.hidden) rumble(false); distant(); }, 20000 + Math.random() * 25000);
+
   button.addEventListener('click', () => {
     on = !(on && ctx);
     try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch { /* ignore */ }
-    if (on && !ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (on && ctx.state === 'suspended') ctx.resume();
+    if (on && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); rain(); distant(); }
+    if (on) { ctx.resume(); rumble(false); } // instant answer to the click
+    else if (ctx) ctx.suspend();
     sync();
   });
 

@@ -6,6 +6,7 @@ import { initThunder } from './thunder.js';
 import { wave } from './lang.js';
 import { initPhone } from './phone3d.js';
 import { initRail } from './rail.js';
+import { initPomoc } from './pomoc.js';
 
 const PARTS = ['.site-header', 'main', '.site-footer'];
 const DROP = 'h1, h2, p, li, .f, .flag, .shot, dt, dd, tr, summary, .hero-art';
@@ -20,6 +21,7 @@ export function initNav(storm) {
     // Sub-pages carry no data-strike in markup: every section and flagship gets struck like the home page.
     if (!document.querySelector('[data-strike]')) document.querySelectorAll('main > .block, .flag').forEach((el) => el.setAttribute('data-strike', ''));
     if (!live) initPhone(); // live = the running phone was carried over from the previous language
+    initPomoc();
     if (keepLit) lightAll();
     else { if (visibleLit) lightVisible(); initReveal(storm); }
   };
