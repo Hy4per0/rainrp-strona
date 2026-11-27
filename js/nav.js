@@ -75,8 +75,9 @@ export function initNav(storm) {
 
   // Same page in the other language: the ring starts at the click; the new markup is laid over the old one, clipped to the ring,
   // while the old one is masked out inside it. If the page is not cached yet the ring simply runs ahead and the layer joins it.
-  async function langWave(href, push, origin) {
+  async function langWave(href, push, origin, lang) {
     busy = true;
+    root.lang = lang; // the switch thumb and active label move at the click, not when the wave ends
     let layer = null;
     root.style.setProperty('--wx', origin.x + 'px');
     root.style.setProperty('--wy', origin.y + scrollY + 'px'); // document coordinates: the wrapper starts at the top of the document
@@ -133,7 +134,7 @@ export function initNav(storm) {
     if (busy) return;
     if (a.closest('.lang') && a.dataset.lang !== root.lang && !reduced) {
       const r = a.getBoundingClientRect();
-      langWave(a.href, true, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      langWave(a.href, true, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, a.dataset.lang);
     } else go(a.href);
   });
 
@@ -141,6 +142,22 @@ export function initNav(storm) {
   document.addEventListener('pointerover', warm);
   document.addEventListener('focusin', warm);
   document.querySelectorAll('.lang a').forEach((a) => { if (a.dataset.lang !== root.lang) load(a.href).catch(() => {}); });
+
+  // Hero mock: depth parallax from the pointer; the phone brightens when lightning strikes.
+  if (!reduced) {
+    addEventListener('pointermove', (e) => {
+      const art = document.querySelector('.hero-art');
+      if (!art) return;
+      art.style.setProperty('--px', ((e.clientX / innerWidth - 0.5) * 2).toFixed(3));
+      art.style.setProperty('--py', ((e.clientY / innerHeight - 0.5) * 2).toFixed(3));
+    }, { passive: true });
+    addEventListener('rainrp:strike', () => {
+      const art = document.querySelector('.hero-art');
+      if (!art) return;
+      art.classList.add('zap');
+      setTimeout(() => art.classList.remove('zap'), 420);
+    });
+  }
 
   addEventListener('popstate', () => { if (location.pathname + location.search !== here) go(location.href, { push: false }); });
 }

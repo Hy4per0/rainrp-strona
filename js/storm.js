@@ -8,7 +8,7 @@ const FLASH_PEAK = 0.5; // <= 0.55 (WCAG 2.3.1 plan limit), colour is never pure
 const FLASH_MS = 380; // <= 400
 const BOLT_MS = 260;
 const LIGHT = '167,234,255';
-const SPARK = '255,176,56';
+let SPARK = '255,70,190'; // overwritten from --spark-rgb in initStorm
 const MAX_SPLASHES = 70;
 // far -> near: share of drops, length, speed, width, alpha, where on screen they land (fraction of height range)
 const LAYERS = [
@@ -52,6 +52,7 @@ function cloudTexture(rng) {
 }
 
 export function initStorm(canvas) {
+  SPARK = getComputedStyle(document.documentElement).getPropertyValue('--spark-rgb').replace(/\s/g, '') || SPARK;
   const ctx = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const limiter = new FlashLimiter({ disabled: reduced });

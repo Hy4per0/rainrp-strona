@@ -1,10 +1,11 @@
 // Language shockwave: a thin amber ring expands from the clicked button. `onRadius(r)` is called every frame so the caller can
 // reveal the new language exactly inside the ring. Nothing is covered: the canvas only draws the ring, a faint trailing band and embers.
-const SPARK = '255,176,56';
+let SPARK = '255,70,190'; // overwritten from --spark-rgb in wave()
 const MS = 1200;
 const ease = (t) => 1 - Math.pow(1 - Math.min(t, 1), 4); // quart-out: fast jump, soft landing, but slow enough to watch the words change
 
 export function wave(origin, onRadius) {
+  SPARK = getComputedStyle(document.documentElement).getPropertyValue('--spark-rgb').replace(/\s/g, '') || SPARK;
   const c = document.createElement('canvas');
   c.className = 'lang-fx';
   c.setAttribute('aria-hidden', 'true');
@@ -48,7 +49,7 @@ export function wave(origin, onRadius) {
         const drag = Math.pow(0.04, dt);
         s.vx *= drag; s.vy = s.vy * drag + 400 * dt; // gravity pulls embers down
         s.x += s.vx * dt; s.y += s.vy * dt;
-        ctx.strokeStyle = s.hot ? `rgba(255,236,200,${Math.min(1, s.life * 2)})` : `rgba(${SPARK},${Math.min(1, s.life * 2)})`;
+        ctx.strokeStyle = s.hot ? `rgba(255,225,245,${Math.min(1, s.life * 2)})` : `rgba(${SPARK},${Math.min(1, s.life * 2)})`;
         ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 0.03, s.y - s.vy * 0.03); ctx.stroke();
       }
       if (t < 1 || embers.some((s) => s.life > 0)) requestAnimationFrame(frame);
