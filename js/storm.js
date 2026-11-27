@@ -64,6 +64,7 @@ export function initStorm(canvas) {
   document.body.append(flash);
 
   let w = 0, h = 0, layers = [[], [], []], splashes = [], wind = 0, windTarget = 0, raf = 0, last = 0, bolt = null, destroyed = false, drift = 0, mx = -1e3, my = -1e3;
+  let t = 0, gust = 0, gustT = -1e9, sheet = 0, lastScroll = scrollY; // gust: 0..1 strength; sheet: travel of the rain curtains
 
   const newDrop = (li, anywhere) => {
     const L = LAYERS[li];
@@ -98,13 +99,27 @@ export function initStorm(canvas) {
     if (age < 1) drawClouds(0.9 * (1 - age), 'lighter'); // the strike lights the cloud bank from inside
 
     const slant = Math.tan(((BASE_WIND_DEG + wind) * Math.PI) / 180);
+    // Gust curtains: wide slanted veils of denser rain that sweep across while a gust blows.
+    if (gust > 0.02) {
+      ctx.save();
+      ctx.setTransform(ctx.getTransform().multiply(new DOMMatrix([1, 0, slant, 1, 0, 0])));
+      for (let i = 0; i < 3; i++) {
+        const span = w * 1.8, cx = ((sheet + i * span / 3) % span) - w * 0.4 - h * slant, bw = w * (0.18 + i * 0.07);
+        const g = ctx.createLinearGradient(cx - bw, 0, cx + bw, 0);
+        g.addColorStop(0, `rgba(${LIGHT},0)`); g.addColorStop(0.5, `rgba(${LIGHT},${0.12 * gust})`); g.addColorStop(1, `rgba(${LIGHT},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - bw, 0, bw * 2, h);
+      }
+      ctx.restore();
+    }
+    const lit = age < 1 ? 1 + 2.4 * (1 - age) : 1; // drops catch the lightning
     ctx.lineCap = 'round';
     layers.forEach((drops, li) => {
       const L = LAYERS[li];
       ctx.lineWidth = L.w;
       // Streak = faint full length + brighter head, which reads as a tapering tail without a gradient per drop.
       for (const [from, alpha] of [[0, L.a * 0.55], [0.55, L.a]]) {
-        ctx.strokeStyle = `rgba(${LIGHT},${alpha})`;
+        ctx.strokeStyle = `rgba(${LIGHT},${Math.min(1, alpha * lit)})`;
         ctx.beginPath();
         for (const d of drops) {
           ctx.moveTo(d.x + d.len * slant * from, d.y + d.len * from);
@@ -143,13 +158,24 @@ export function initStorm(canvas) {
   function frame(now) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    wind += (windTarget - wind) * Math.min(1, dt * 3);
-    drift += 5 * dt;
+    t += dt;
+    // Wind lives on its own: a slow sway, plus a gust every ~15 s that rises fast and dies over ~3 s.
+    if (now - gustT > 6000 && rng() < dt / 15) gustT = now;
+    const ga = (now - gustT) / 1000;
+    gust = ga < 0.6 ? ga / 0.6 : Math.max(0, 1 - (ga - 0.6) / 2.6);
+    const sway = Math.sin(t * 0.13) * 2 + Math.sin(t * 0.37 + 1) * 1.1;
+    wind += (windTarget + sway + gust * 12 - wind) * Math.min(1, dt * 3);
+    sheet += (260 + 900 * gust) * dt;
+    drift += (5 + 25 * gust) * dt;
     const slant = Math.tan(((BASE_WIND_DEG + wind) * Math.PI) / 180);
+    const scrolled = scrollY - lastScroll; // rain lives in the page's air: near drops travel with the scroll more than far ones
+    lastScroll = scrollY;
+    const speed = 1 + 0.35 * gust;
     for (const drops of layers) {
       for (const d of drops) {
         const py = d.y;
-        d.y += d.v * dt; d.x += d.v * slant * dt;
+        d.y += d.v * speed * dt - scrolled * (0.15 + d.li * 0.25); d.x += d.v * speed * slant * dt;
+        if (d.y < -60) d.y += h * 0.8; // pushed out above by a fast scroll: re-enter lower down instead of leaving the sky empty
         if (d.li > 0 && my >= py && my < d.y && Math.abs(d.x - mx) < 14 && splashes.length < MAX_SPLASHES) { // the pointer is an umbrella: drops burst on it
           splashes.push({ x: d.x, y: my, r: 5 + d.li * 4, a: 1, age: 0 });
           Object.assign(d, newDrop(d.li, false));
