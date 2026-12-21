@@ -12,7 +12,7 @@ Otwórz `index.html` w przeglądarce albo uruchom serwer (`npx serve`). Skrypty 
 
 ```
 npm test            # node --test tests/*.test.mjs && node tests/check.mjs
-node tests/shots.mjs  # zrzuty do .impeccable/review/, wymaga Brave/Chromium i Playwrighta
+node tests/shots.mjs  # zrzuty do shots/, wymaga Brave/Chromium i Playwrighta
 ```
 
 `tests/check.mjs` pilnuje ręcznie kopiowanych części: nagłówek i stopka w każdym języku, hreflang i przełącznik języka, linki i kotwice, identyczne zbiory `id` w PL/EN/FR, kolory tylko jako `rgb()`, brak zewnętrznych hostów czcionek.
@@ -21,7 +21,6 @@ node tests/shots.mjs  # zrzuty do .impeccable/review/, wymaga Brave/Chromium i P
 
 - `/` strony polskie, `en/` i `fr/` te same nazwy plików; kotwice zostają polskimi slugami.
 - `css/site.css` jeden arkusz; `js/` moduły ES (rdzeń burzy, canvas, odsłanianie, opcjonalny grzmot); bez budowania i zależności.
-- `docs/projekt.md` specyfikacja, `docs/prawo.md` research prawny ze źródłami.
 
 ## Czcionki
 

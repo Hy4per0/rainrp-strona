@@ -1,6 +1,4 @@
-// Hero phone: a real 3D body (rounded slab with bevelled edges, WebGL1, no libraries) whose glass is a texture of the in-game phone
-// (screens captured from rainrp_telefon). The loop opens on the apps (first impression = what the phone does), then locks, notifications arrive (buzz), unlock.
-// The sides reflect the storm; lightning lights them. Falls back to the plain image stack when WebGL is missing or motion is reduced.
+// Hero phone in WebGL1; falls back to the image stack without WebGL or with reduced motion.
 const SCREENS = ['lock0', 'lock1', 'lock2', 'lock3', 'home', 'miasto', 'bank'];
 const STORY = [{ i: 4, d: 3.4 }, { i: 5, d: 3.4 }, { i: 6, d: 3.4 }, { i: 0, d: 2.4 }, { i: 1, d: 3, buzz: 1 }, { i: 2, d: 3, buzz: 1 }, { i: 3, d: 3, buzz: 1 }];
 const FADE = 0.45;
@@ -31,7 +29,7 @@ void main(){
   gl_FragColor=vec4(c*t.a,t.a);
 }`;
 
-// --- tiny column-major mat4 helpers
+// mat4 helpers (column-major)
 const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
 const ident = () => Float32Array.of(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
 const trans = (x, y, z) => { const m = ident(); m[12] = x; m[13] = y; m[14] = z; return m; };

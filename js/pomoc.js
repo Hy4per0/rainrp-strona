@@ -1,5 +1,4 @@
-// Help page (main[data-tabs]): sections become tabs, and the key table is drawn as a keyboard with the used keys lit.
-// The table stays the single source of keys and the fallback on narrow screens and without scripts.
+// Help page: tabs, and the key table drawn as a keyboard (the table stays the source and the fallback).
 
 // 15 units per row, like a real 60% board plus an F-row; numbers are key widths, '_' entries are gaps.
 const ROWS = [

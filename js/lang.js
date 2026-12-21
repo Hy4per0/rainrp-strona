@@ -1,5 +1,4 @@
-// Language shockwave: a thin amber ring expands from the clicked button. `onRadius(r)` is called every frame so the caller can
-// reveal the new language exactly inside the ring. Nothing is covered: the canvas only draws the ring, a faint trailing band and embers.
+// Language switch ring; `onRadius(r)` is called every frame.
 let SPARK = '255,70,190'; // overwritten from --spark-rgb in wave()
 const MS = 1200;
 const ease = (t) => 1 - Math.pow(1 - Math.min(t, 1), 4); // quart-out: fast jump, soft landing, but slow enough to watch the words change

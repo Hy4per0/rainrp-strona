@@ -1,5 +1,4 @@
-// Page progress rail on the right edge: a thin gutter fills with rain-coloured water as you scroll, a drop marks the level.
-// It replaces the native scrollbar (hidden in CSS) and works as one: click the gutter or drag the drop. Wheel, keys and touch scroll as usual.
+// Scroll progress rail; replaces the native scrollbar (hidden in CSS).
 export function initRail() {
   const rail = document.createElement('div');
   rail.className = 'rail';

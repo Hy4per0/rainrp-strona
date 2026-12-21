@@ -1,10 +1,9 @@
-// Browser storm layer: cloud bank, three-depth rain with ground splashes, mist, lightning bolt and flash overlay.
-// All flashes go through one FlashLimiter.
+// Storm layer. All flashes go through one FlashLimiter.
 import { createRng, boltPath, FlashLimiter, rainDensity } from './storm-core.js';
 
 const MAX_WIND_DEG = 8;
 const BASE_WIND_DEG = 5; // rain never falls dead straight
-const FLASH_PEAK = 0.5; // <= 0.55 (WCAG 2.3.1 plan limit), colour is never pure white
+const FLASH_PEAK = 0.5; // <= 0.55 (WCAG 2.3.1), colour is never pure white
 const FLASH_MS = 380; // <= 400
 const BOLT_MS = 260;
 const LIGHT = '167,234,255';
@@ -99,7 +98,6 @@ export function initStorm(canvas) {
     if (age < 1) drawClouds(0.9 * (1 - age), 'lighter'); // the strike lights the cloud bank from inside
 
     const slant = Math.tan(((BASE_WIND_DEG + wind) * Math.PI) / 180);
-    // Gust curtains: wide slanted veils of denser rain that sweep across while a gust blows.
     if (gust > 0.02) {
       ctx.save();
       ctx.setTransform(ctx.getTransform().multiply(new DOMMatrix([1, 0, slant, 1, 0, 0])));
@@ -159,7 +157,7 @@ export function initStorm(canvas) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     t += dt;
-    // Wind lives on its own: a slow sway, plus a gust every ~15 s that rises fast and dies over ~3 s.
+    // Wind: slow sway plus a gust every ~15 s.
     if (now - gustT > 6000 && rng() < dt / 15) gustT = now;
     const ga = (now - gustT) / 1000;
     gust = ga < 0.6 ? ga / 0.6 : Math.max(0, 1 - (ga - 0.6) / 2.6);
@@ -168,7 +166,7 @@ export function initStorm(canvas) {
     sheet += (260 + 900 * gust) * dt;
     drift += (5 + 25 * gust) * dt;
     const slant = Math.tan(((BASE_WIND_DEG + wind) * Math.PI) / 180);
-    const scrolled = scrollY - lastScroll; // rain lives in the page's air: near drops travel with the scroll more than far ones
+    const scrolled = scrollY - lastScroll; // parallax: near drops move more
     lastScroll = scrollY;
     const speed = 1 + 0.35 * gust;
     for (const drops of layers) {
@@ -176,7 +174,7 @@ export function initStorm(canvas) {
         const py = d.y;
         d.y += d.v * speed * dt - scrolled * (0.15 + d.li * 0.25); d.x += d.v * speed * slant * dt;
         if (d.y < -60) d.y += h * 0.8; // pushed out above by a fast scroll: re-enter lower down instead of leaving the sky empty
-        if (d.li > 0 && my >= py && my < d.y && Math.abs(d.x - mx) < 14 && splashes.length < MAX_SPLASHES) { // the pointer is an umbrella: drops burst on it
+        if (d.li > 0 && my >= py && my < d.y && Math.abs(d.x - mx) < 14 && splashes.length < MAX_SPLASHES) { // drops splash on the pointer
           splashes.push({ x: d.x, y: my, r: 5 + d.li * 4, a: 1, age: 0 });
           Object.assign(d, newDrop(d.li, false));
         } else if (d.y >= d.gy) {

@@ -1,6 +1,4 @@
-// In-page navigation: internal links fetch the next page and swap header/main/footer, so the storm canvas, the sound state
-// and scroll handling never restart. Pages are prefetched on hover/focus, so a click is instant. A language change plays a shockwave
-// that swaps the words as it passes; other pages drop their elements in from above. Falls back to a normal load on any failure.
+// In-page navigation with prefetch; any failure falls back to a normal page load.
 import { initReveal } from './reveal.js';
 import { initThunder } from './thunder.js';
 import { wave } from './lang.js';
@@ -18,7 +16,6 @@ export function initNav(storm) {
   const lightAll = () => document.querySelectorAll('[data-strike]').forEach((el) => el.classList.add('is-lit'));
   const lightVisible = () => document.querySelectorAll('[data-strike]').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-lit'); });
   const mount = ({ keepLit = false, visibleLit = false, live = false } = {}) => {
-    // Sub-pages carry no data-strike in markup: every section and flagship gets struck like the home page.
     if (!document.querySelector('[data-strike]')) document.querySelectorAll('main > .block, .flag').forEach((el) => el.setAttribute('data-strike', ''));
     if (!live) initPhone(); // live = the running phone was carried over from the previous language
     initPomoc();
@@ -30,7 +27,6 @@ export function initNav(storm) {
   mount();
   if (location.protocol === 'file:') return; // fetch() cannot read file:// pages; plain links keep working
 
-  // One wrapper around the swappable parts, so the old page can be masked as a whole while the wave passes.
   const page = document.createElement('div');
   page.className = 'page';
   document.querySelector('.site-header').before(page);
@@ -71,7 +67,6 @@ export function initNav(storm) {
     fresh.replaceWith(sound);
   }
 
-  // Each visible element falls in from slightly above, top to bottom.
   function dropIn() {
     if (reduced) return;
     const els = [...document.querySelectorAll('main')].flatMap((m) => [...m.querySelectorAll(DROP)])
@@ -79,8 +74,6 @@ export function initNav(storm) {
     els.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(-1.8rem)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: Math.min(i * 45, 650), easing: EASE, fill: 'backwards' }));
   }
 
-  // Same page in the other language: the ring starts at the click; the new markup is laid over the old one, clipped to the ring,
-  // while the old one is masked out inside it. If the page is not cached yet the ring simply runs ahead and the layer joins it.
   async function langWave(href, push, origin, lang) {
     busy = true;
     root.lang = lang; // the switch thumb and active label move at the click, not when the wave ends
@@ -88,7 +81,7 @@ export function initNav(storm) {
     root.style.setProperty('--wx', origin.x + 'px');
     root.style.setProperty('--wy', origin.y + scrollY + 'px'); // document coordinates: the wrapper starts at the top of the document
     root.style.setProperty('--wr', '0px');
-    // The phone and glass are the same in every language: lift the running ones out of the masked page so the wave passes under them.
+    // The phone is shared across languages: keep it out of the masked page.
     const hero = document.querySelector('.hero');
     const live = hero ? [...hero.querySelectorAll(':scope > .hero-art, :scope > .glass')] : [];
     let box = null;
@@ -127,7 +120,7 @@ export function initNav(storm) {
     page.classList.remove('waving');
     layer.remove();
     mount({ keepLit: true, live: !!(box && newHero) });
-    // Same page, other words: entrance animations (rise, pop, fade-in) must not replay. Infinite ones keep running.
+    // Entrance animations must not replay on a language swap.
     document.querySelector('main').getAnimations({ subtree: true })
       .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).forEach((a) => a.finish());
     busy = false;
@@ -176,7 +169,7 @@ export function initNav(storm) {
   document.addEventListener('focusin', warm);
   document.querySelectorAll('.lang a').forEach((a) => { if (a.dataset.lang !== root.lang) load(a.href).catch(() => {}); });
 
-  // Hero mock: the phone follows the pointer on a spring (slight overshoot), the cards drift at other depths; lightning lights the phone.
+  // Hero: the phone follows the pointer.
   if (!reduced) {
     const tilt = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: 0 };
     const step = () => {
@@ -198,7 +191,6 @@ export function initNav(storm) {
       setTimeout(() => art.classList.remove('zap'), 420);
     });
 
-    // Lightning follows attention: dwelling on the phone, a system card or the main button calls a strike down on it.
     const AIM = '.flag, .btn-spark';
     let aimed = null, timer = 0;
     document.addEventListener('pointerover', (e) => {

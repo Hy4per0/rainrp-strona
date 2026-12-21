@@ -11,7 +11,6 @@ export function initReveal(storm) {
         if (!e.isIntersecting || !seen) continue;
         io.unobserve(e.target);
         const el = e.target;
-        // The hero (data-strike="hero") gets the full-screen strike, sections a local one.
         storm.strike(el.dataset.strike === 'hero' ? undefined : el.getBoundingClientRect())
           .catch(() => false)
           .then(() => el.classList.add('is-lit'));

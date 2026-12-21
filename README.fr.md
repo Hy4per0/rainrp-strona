@@ -12,7 +12,7 @@ Ouvrez `index.html` dans un navigateur ou servez le dossier (`npx serve`). Les s
 
 ```
 npm test            # node --test tests/*.test.mjs && node tests/check.mjs
-node tests/shots.mjs  # captures dans .impeccable/review/, nécessite Brave/Chromium et Playwright
+node tests/shots.mjs  # captures dans shots/, nécessite Brave/Chromium et Playwright
 ```
 
 `tests/check.mjs` surveille les parties copiées à la main : en-tête et pied de page par langue, hreflang et sélecteur de langue, liens et ancres, mêmes `id` en PL/EN/FR, couleurs uniquement en `rgb()`, aucun hôte de polices externe.
@@ -21,7 +21,6 @@ node tests/shots.mjs  # captures dans .impeccable/review/, nécessite Brave/Chro
 
 - `/` pages polonaises, `en/` et `fr/` mêmes noms de fichiers ; les ancres restent des slugs polonais.
 - `css/site.css` une feuille de style ; `js/` modules ES (noyau de l'orage, canvas, révélation, tonnerre optionnel) ; sans build ni dépendances.
-- `docs/projekt.md` spécification, `docs/prawo.md` recherche juridique avec sources.
 
 ## Polices
 

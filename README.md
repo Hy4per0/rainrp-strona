@@ -12,7 +12,7 @@ Open `index.html` in a browser, or serve the folder (`npx serve`). Module script
 
 ```
 npm test            # node --test tests/*.test.mjs && node tests/check.mjs
-node tests/shots.mjs  # screenshots to .impeccable/review/, needs Brave/Chromium and Playwright
+node tests/shots.mjs  # screenshots to shots/, needs Brave/Chromium and Playwright
 ```
 
 `tests/check.mjs` guards the hand-copied parts: shared header/footer per language, hreflang and language switch targets, internal links and anchors, identical `id` sets in PL/EN/FR, colors as `rgb()` only, no external font hosts.
@@ -21,7 +21,6 @@ node tests/shots.mjs  # screenshots to .impeccable/review/, needs Brave/Chromium
 
 - `/` Polish pages, `en/` and `fr/` the same file names; anchors stay Polish slugs.
 - `css/site.css` one stylesheet; `js/` ES modules (storm core, canvas, reveal, optional thunder); no build step, no dependencies.
-- `docs/projekt.md` design spec (Polish), `docs/prawo.md` legal research with sources.
 
 ## Fonts
 

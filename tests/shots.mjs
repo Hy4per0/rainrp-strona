@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = createRequire('C:/Users/Hy4per/Documents/FiveM-rp/tools/package.json')('playwright');
 const url = pathToFileURL(resolve(root, 'index.html')).href;
-const out = resolve(root, '.impeccable/review');
+const out = resolve(root, 'shots');
 mkdirSync(out, { recursive: true });
 
 // --allow-file-access-from-files: module scripts do not load from file:// otherwise (the real site is served over http).
